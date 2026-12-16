@@ -1,0 +1,183 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<modDesc descVersion="97">
+    <author>kenny456</author>
+    <version>1.0.0.0</version>
+    <title>
+        <en>Wood Crane</en>
+        <de>Holzkran</de>
+    </title>
+    <description>
+<en>
+<![CDATA[
+This multifunction crane can be used for various work. You can choose from 5 basic configurations in your shop:
+Log Grapple, Clamshell Bucket, Bale Fork, Pallet Fork and Hook.
+It comes to your store folded on trailer. Drive the trailer to the place you want and detach it. Then enter the trailer and unfold it as standard implement.
+There are two small hooks for big bags on log grapple, clamshell bucket and bale fork. With hook configuration you can lift almost everything with tension belts.
+
+Category: Forestry Equipment
+Base price:  110000 $
+Rail range: 35m
+Max lift: 6m
+Clamshell bucket capacity: 5000 liters
+
+Configurations:
+- Design (Standard or Extended arm)
+- Body color
+- Rim color
+
+IMPORTANT:
+- You need to detach trailer from truck before unfolding
+- Be sure to unfold it on flat ground and unfolding area is empty
+- Dont use indoor and work camera before unfolding crane (those will not work)
+
+Default controls:
+Crane left/right - AXIS_CRANE_ARM
+Cab forward/backward - AXIS_CRANE_ARM3
+Grapple up/down - AXIS_CRANE_ARM2
+Rotate grapple - AXIS_CRANE_TOOL2
+Close/open grapple - AXIS_CRANE_TOOL
+]]>
+</en>
+<de>
+<![CDATA[
+Dieser Multifunktionskran kann für verschiedene Arbeiten verwendet werden. Sie können aus 5 grundlegenden Konfigurationen in Ihrem Geschäft auswählen:
+Log Grapple, Clamshell -Eimer, Ballengabel, Palettengabel und Haken.
+Es kommt zu Ihrem Geschäft auf dem Trailer. Fahren Sie mit dem Anhänger zum gewünschten Ort und koppeln Sie ihn ab. Anschließend steigen Sie in den Anhänger ein und klappen ihn serienmäßig aus.
+Am Holzgreifer, am Greifer und an der Ballengabel befinden sich zwei kleine Haken für Big Bags. Mit der Hakenkonfiguration können Sie fast alles mit Spanngurten anheben.
+
+Kategorie: Forstgeräte
+Grundpreis: 110000 €
+Schienenbereich: 35 m
+Maximaler Aufzug: 6m
+Clamshell Eimer Kapazität: 5000 Liter
+
+Konfigurationen:
+- Design (Standard- oder verlängerter Arm)
+- Körperfarbe
+- Randfarbe
+
+WICHTIG:
+- Sie müssen den Anhänger vom LKW abnehmen, bevor Sie sich entfalten
+- Stellen Sie sicher
+- Verwenden Sie keine Innen- und Arbeitskamera, bevor Sie Kran entfalten (diese funktionieren nicht)
+
+Standardsteuerungen:
+Kran nach links/rechts - axis_crane_arm
+CAB vorwärts/rückwärts - axis_crane_arm3
+Greifen Sie nach oben/unten - Axis_Crane_arm2
+Drehen Sie Grapple - axis_crane_tool2
+Grapple schließen/öffnen - axis_crane_tool
+]]>
+</de>
+<fr>
+<![CDATA[
+Cette grue multifonction peut être utilisée pour divers travaux. Vous pouvez choisir parmi 5 configurations de base dans votre boutique:
+Grapple en rondins, seau à clapet, fourche à balles, fourche de palette et crochet.
+Il s'agit de votre magasin plié sur la remorque. Conduisez la remorque à l'endroit souhaité et détachez-la. Entrez ensuite dans la remorque et dépliez-la comme outil standard.
+Il y a deux petits crochets pour les big-bags sur le grappin à grumes, le godet à benne preneuse et la fourche à balles. Avec la configuration à crochet, vous pouvez soulever presque tout avec des courroies de tension.
+
+Catégorie: équipement forestier
+Prix de base: 110000 €
+Plage de rails: 35m
+Lift maximal: 6m
+Capacité du seau à clapet: 5000 litres
+
+Configurations:
+- Conception (bras standard ou étendu)
+- Couleur du corps
+- Couleur de jante
+
+IMPORTANT:
+- Vous devez détacher la remorque du camion avant de se dérouler
+- Assurez-vous de le dépasser sur un sol plat et le déploiement est vide
+- N'utilisez pas la caméra intérieure et de travail avant le déploiement de la grue (celles-ci ne fonctionneront pas)
+
+Contrôles par défaut:
+Grane à gauche / droite - axe_crane_arm
+Cabine vers l'avant / vers l'arrière - axe_crane_arm3
+Grapple up / down - axis_crane_arm2
+Rotation grapple - axis_crane_tool2
+Fermer / Open Grapple - Axis_crane_tool
+]]>
+</fr>
+    </description>
+    <iconFilename>icon_woodCrane.dds</iconFilename>
+    <multiplayer supported="true"/>
+    <storeItems>
+		<storeItem xmlFilename="woodCrane.xml"/>
+    </storeItems>
+	<materialTemplates>
+		<template name="WOODCRANE_BLUE" brand="LIZARD" title="l10n_ui_colorBlue" colorScale="0 0.117 0.41"/>
+		<template name="WOODCRANE_YELLOW" brand="LIZARD" title="l10n_ui_colorYellow" colorScale="0.48 0.34 0"/>
+		<template name="WOODCRANE_GREY" brand="LIZARD" title="l10n_ui_colorGrey" colorScale="0.05 0.06 0.07"/>
+    </materialTemplates>
+	<l10n>
+		<text name="function_woodCrane">
+			<en>Wood crane is used to load or unload various goods.</en>
+			<de>Holzkran wird verwendet, um verschiedene Waren zu laden oder zu entladen.</de>
+		</text>
+		<text name="typeDesc_woodCrane">
+			<en>wood crane</en>
+			<de>Holzkran</de>
+		</text>
+		<text name="configuration_extendedArm">
+			<en>Extended Arm</en>
+			<de>Verlängerter Arm</de>
+		</text>
+		<text name="configuration_woodGrapple">
+			<en>Log Grapple</en>
+			<de>Holzgreifer</de>
+		</text>
+		<text name="configuration_clamshell">
+			<en>Clamshell Bucket</en>
+			<de>Zweischalen-Schaufel</de>
+		</text>
+		<text name="configuration_baleFork">
+			<en>Bale Fork</en>
+			<de>Ballengabel</de>
+		</text>
+		<text name="configuration_palletFork">
+			<en>Pallet Fork</en>
+			<de>Palettengabel</de>
+		</text>
+		<text name="configuration_hook">
+			<en>Hook</en>
+			<de>Haken</de>
+		</text>
+		<text name="grey">
+			<en>Grey</en>
+			<de>Grau</de>
+		</text>
+		<text name="mainColor2">
+			<en>Main Color 2</en>
+			<de>Hauptfarbe 2</de>
+		</text>
+	</l10n>
+	<vehicleTypes>
+        <type name="woodCraneGrapple" parent="baseAttachable" className="Vehicle" filename="$dataS/scripts/vehicles/RailroadVehicle.lua">
+			<specialization name="enterable" />
+			<specialization name="logGrab" />
+			<!--specialization name="tensionBelts" /-->
+        </type>
+        <type name="woodCraneClamshell" parent="baseAttachable" className="Vehicle" filename="$dataS/scripts/vehicles/RailroadVehicle.lua">
+			<specialization name="enterable" />
+			<specialization name="fillUnit" />
+			<specialization name="fillVolume" />
+			<specialization name="dischargeable" />
+			<specialization name="bunkerSiloInteractor" />
+			<specialization name="shovel" />
+        </type>
+        <type name="woodCraneBaleFork" parent="baseAttachable" className="Vehicle" filename="$dataS/scripts/vehicles/RailroadVehicle.lua">
+			<specialization name="enterable" />
+			<specialization name="dynamicMountAttacher" />
+        </type>
+        <type name="woodCraneHook" parent="baseAttachable" className="Vehicle" filename="$dataS/scripts/vehicles/RailroadVehicle.lua">
+			<specialization name="enterable" />
+			<!--specialization name="dynamicMountAttacher" /-->
+			<specialization name="tensionBelts" />
+        </type>
+    </vehicleTypes>
+	<jointTypes>
+        <jointType name="woodCraneTool"/>
+    </jointTypes>
+</modDesc>

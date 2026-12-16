@@ -1,0 +1,1211 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<vehicle type="woodCraneGrapple" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../../shared/xml/schema/vehicle.xsd">
+    <annotation>Copyright (C) GIANTS Software GmbH, All Rights Reserved.</annotation>
+    <storeData>
+        <name>
+			<en>Wood Crane</en>
+			<de>Holzkran</de>
+        </name>
+        <specs>
+            <combination filterCategory="trucks"/>
+            <combination xmlFilename="$data/vehicles/krampe/dolly10L/dolly10L.xml"/>
+        </specs>
+        <functions>
+            <function>$l10n_function_woodCrane</function>
+        </functions>
+        <image>store_woodCrane.dds</image>
+        <price>110000</price>
+        <lifetime>600</lifetime>
+        <rotation>0</rotation>
+        <brand>LIZARD</brand>
+        <category>forestryMisc misc</category>
+        <shopTranslationOffset>0 0.04 0</shopTranslationOffset>
+        <shopRotationOffset>-0.143 0 0</shopRotationOffset>
+		<shopFoldingState>0</shopFoldingState>
+    </storeData>
+    <base>
+        <typeDesc>$l10n_typeDesc_woodCrane</typeDesc>
+        <filename>woodCrane.i3d</filename>
+        <size width="3.5" length="17.7" lengthOffset="0.1" height="4.6"/>
+        <components>
+            <component centerOfMass="0 0.7 -1" solverIterationCount="100" mass="35000"/>
+			<component centerOfMass="0 0 0"  solverIterationCount="20" mass="10"/>
+            <component centerOfMass="0 0 0"  solverIterationCount="20" mass="10"/>
+            <component centerOfMass="0 0 0"  solverIterationCount="20" mass="10"/>
+            <component centerOfMass="0 0 0"  solverIterationCount="10" mass="100"/>
+			<joint component1="1" component2="2" node="clawJoint"      nodeActor1="nodeActor1" rotLimit="0 0 0" transLimit="0 0 0" transLimitSpring="1000 0 1000" transLimitDamping="50 0 50"/>
+            <joint component1="2" component2="3" node="clawJointLeft"  rotLimit="0 0 0" transLimit="0 0 0" rotLimitSpring="0 0 4000" rotLimitDamping="0 0 30" />
+            <joint component1="2" component2="4" node="clawJointRight" rotLimit="0 0 0" transLimit="0 0 0" rotLimitSpring="0 0 4000" rotLimitDamping="0 0 30" />
+			<joint component1="1" component2="5" node="colsJoint" rotLimit="0 0 0" transLimit="0 0 0" />
+			<collisionPair component1="3" component2="4" enabled="false"/>
+			<collisionPair component1="1" component2="3" enabled="false"/>
+			<collisionPair component1="1" component2="4" enabled="false"/>
+			<collisionPair component1="3" component2="5" enabled="false"/>
+			<collisionPair component1="4" component2="5" enabled="false"/>
+			<collisionPair component1="2" component2="5" enabled="false"/>
+        </components>
+        <schemaOverlay attacherJointPosition="0 0" name="IMPLEMENT"/>
+        <mapHotspot type="TRAILER"/>
+    </base>
+	<configurationSets title="$l10n_shop_configuration">
+        <configurationSet name="$l10n_configuration_woodGrapple">
+            <configuration name="design"                  	index="1"/>
+			<configuration name="vehicleType"             	index="1"/>
+			<configuration name="fillUnit"             		index="1"/>
+			<configuration name="tensionBelts"             	index="1"/>
+			<configuration name="attacherJoint"            	index="1"/>
+			<configuration name="cylindered"            	index="1"/>
+        </configurationSet>
+        <configurationSet name="$l10n_configuration_clamshell">
+            <configuration name="design"                  	index="2"/>
+			<configuration name="vehicleType"             	index="2"/>
+			<configuration name="fillUnit"             		index="2"/>
+			<configuration name="tensionBelts"             	index="1"/>
+			<configuration name="attacherJoint"            	index="1"/>
+			<configuration name="cylindered"            	index="2"/>
+        </configurationSet>
+        <configurationSet name="$l10n_configuration_baleFork">
+            <configuration name="design"                  	index="3"/>
+			<configuration name="vehicleType"             	index="3"/>
+			<configuration name="fillUnit"             		index="1"/>
+			<configuration name="tensionBelts"             	index="1"/>
+			<configuration name="attacherJoint"            	index="1"/>
+			<configuration name="cylindered"            	index="2"/>
+        </configurationSet>
+        <configurationSet name="$l10n_configuration_palletFork">
+            <configuration name="design"                  	index="4"/>
+			<configuration name="vehicleType"             	index="3"/>
+			<configuration name="fillUnit"             		index="1"/>
+			<configuration name="tensionBelts"             	index="1"/>
+			<configuration name="attacherJoint"            	index="3"/>
+			<configuration name="cylindered"            	index="3"/>
+        </configurationSet>
+        <configurationSet name="$l10n_configuration_hook">
+            <configuration name="design"                  	index="5"/>
+			<configuration name="vehicleType"             	index="4"/>
+			<configuration name="fillUnit"             		index="1"/>
+			<configuration name="tensionBelts"             	index="2"/>
+			<configuration name="attacherJoint"            	index="2"/>
+			<configuration name="cylindered"            	index="4"/>
+        </configurationSet>
+    </configurationSets>
+	<vehicleTypeConfigurations>
+        <vehicleTypeConfiguration vehicleType="woodCraneGrapple" />
+        <vehicleTypeConfiguration vehicleType="woodCraneClamshell" />
+        <vehicleTypeConfiguration vehicleType="woodCraneBaleFork" />
+        <vehicleTypeConfiguration vehicleType="woodCraneHook" />
+    </vehicleTypeConfigurations>
+	<designConfigurations>
+        <designConfiguration name="$l10n_configuration_woodGrapple" price="10000" isDefault="true">
+			<objectChange node="configLogGrapple" 			visibilityInactive="false"/>
+			<objectChange node="configClamshell" 			visibilityActive="false"/>
+			<!--objectChange node="clawJointLeft"           movingToolRotMaxInactive="0" movingToolRotMinInactive="0" />
+			<objectChange node="clawJointRight"             movingToolRotMaxInactive="0" movingToolRotMinInactive="0" />
+			<objectChange node="bucketLeftPhysics"          movingToolRotMaxActive="0" movingToolRotMinActive="0"/>
+			<objectChange node="bucketRightPhysics"         movingToolRotMaxActive="0" movingToolRotMinActive="0"/-->
+			<objectChange node="0>3|20|0" 					visibilityInactive="false"/>
+			<objectChange node="0>3|20|1|0" 				visibilityActive="false"/>
+			<objectChange node="0>3|20|6" 					translationActive="0 0 0"/>
+			<objectChange node="bigBagAttacherLeft"      	parentNodeActive="configLogGrapple" translationActive="0 -0.176 -0.402" rotationActive="-90 0 -90"/>
+			<objectChange node="bigBagAttacherRight"      	parentNodeActive="configLogGrapple" translationActive="0 -0.176 0.43" rotationActive="90 0 -90"/>
+			<!--objectChange node="clawJointLeftTrans"         movingToolStartTransInactive="1.4" />
+			<objectChange node="clawJointRightTrans"        movingToolStartTransInactive="1.4" /-->
+			<objectChange node="logGrabTrigger" 			rigidBodyTypeInactive="None"/>
+			<objectChange node="clawJointLift"             	movingToolTransMinActive="7.6" />
+			<objectChange node="toolCameraRot" 				translationActive="1.22 1.83 0.81"/>
+			
+			<objectChange node="1>0|3|10|2" 				compoundChildActive="false"/>
+			<objectChange node="1>0|2|10" 					compoundChildInactive="false"/>
+			<objectChange node="2>0|0" 						compoundChildInactive="false"/>
+			<objectChange node="2>0|1" 						compoundChildInactive="false"/>
+			<objectChange node="2>0|2" 						compoundChildInactive="false"/>
+			<objectChange node="2>0|3" 						compoundChildInactive="false"/>
+			<objectChange node="2>0|4" 						compoundChildInactive="false"/>
+			<objectChange node="3>0|0" 						compoundChildInactive="false"/>
+			<objectChange node="3>0|1" 						compoundChildInactive="false"/>
+			<objectChange node="3>0|2" 						compoundChildInactive="false"/>
+			<objectChange node="3>0|3" 						compoundChildInactive="false"/>
+			<objectChange node="3>0|4" 						compoundChildInactive="false"/>
+        </designConfiguration>
+		<designConfiguration name="$l10n_configuration_clamshell" price="12000">
+            <objectChange node="0>3|20|2|0" 				visibilityInactive="false"/>
+            <objectChange node="0>3|20|3|0" 				visibilityInactive="false"/>
+			<objectChange node="0>3|20|6" 					translationActive="-0.085 0 -0.31"/>
+			<objectChange node="baleForkLeft" 				visibilityActive="false"/>
+            <objectChange node="baleForkRight" 				visibilityActive="false"/>
+			<objectChange node="exactFillRootNode" 			rigidBodyTypeInactive="None"/>
+			<objectChange node="clawJointLift"      		movingToolTransMinActive="7.7" />
+					
+			<objectChange node="1>0|3|10|0|0|0|0|1" 		compoundChildInactive="false"/>
+			<objectChange node="1>0|3|10|0|0|0|0|2" 		compoundChildInactive="false"/>
+			<objectChange node="1>0|3|10|0|0|0|0|3" 		compoundChildInactive="false"/>
+			<objectChange node="1>0|3|10|0|0|0|0|4" 		compoundChildInactive="false"/>
+			<objectChange node="1>0|3|10|0|0|0|0|5" 		compoundChildInactive="false"/>
+			<objectChange node="1>0|3|10|0|0|0|0|6" 		compoundChildInactive="false"/>
+			<objectChange node="1>0|3|10|0|0|0|0|7" 		compoundChildInactive="false"/>
+			<objectChange node="1>0|3|10|1|0|0|0|1" 		compoundChildInactive="false"/>
+			<objectChange node="1>0|3|10|1|0|0|0|2" 		compoundChildInactive="false"/>
+			<objectChange node="1>0|3|10|1|0|0|0|3" 		compoundChildInactive="false"/>
+			<objectChange node="1>0|3|10|1|0|0|0|4" 		compoundChildInactive="false"/>
+			<objectChange node="1>0|3|10|1|0|0|0|5" 		compoundChildInactive="false"/>
+			<objectChange node="1>0|3|10|1|0|0|0|6" 		compoundChildInactive="false"/>
+			<objectChange node="1>0|3|10|1|0|0|0|7" 		compoundChildInactive="false"/>
+        </designConfiguration>
+		<designConfiguration name="$l10n_configuration_baleFork" price="10000">
+			<objectChange node="0>3|20|4|0" 				visibilityInactive="false"/>
+            <objectChange node="0>3|20|5|0" 				visibilityInactive="false"/>
+			<objectChange node="0>3|20|6" 					translationActive="-0.085 0 -0.31"/>
+            <objectChange node="bucketLeftVis" 				visibilityActive="false"/>
+            <objectChange node="bucketRightVis" 			visibilityActive="false"/>
+			<objectChange node="bigBagAttacherLeft" 		translationActive="0 0.784 0.646" rotationActive="90 36.261 -90"/>
+			<objectChange node="bigBagAttacherJointLeft" 	rotationActive="0 0 45"/>
+			<objectChange node="bigBagAttacherRight" 		translationActive="0 0.784 -0.646" rotationActive="-90 -36.261 -90"/>
+			<objectChange node="bigBagAttacherJointRight" 	rotationActive="0 0 45"/>
+			<objectChange node="clawJointLift"             	movingToolTransMinActive="7.7" />
+						
+			<objectChange node="1>0|3|10|0|3|0" 			compoundChildInactive="false"/>
+			<objectChange node="1>0|3|10|0|3|1" 			compoundChildInactive="false"/>
+			<objectChange node="1>0|3|10|0|3|2" 			compoundChildInactive="false"/>
+			<objectChange node="1>0|3|10|1|1|0" 			compoundChildInactive="false"/>
+			<objectChange node="1>0|3|10|1|1|1" 			compoundChildInactive="false"/>
+			<objectChange node="1>0|3|10|1|1|2" 			compoundChildInactive="false"/>
+        </designConfiguration>
+		<designConfiguration name="$l10n_configuration_palletFork" price="5000">
+			<objectChange node="configPalletFork" 			visibilityInactive="false"/>
+			<objectChange node="configClamshell" 			visibilityActive="false"/>
+			<objectChange node="dynamicMountAttacherNode" 	rotationActive="-180 0 180" rotationInactive="90 -90 0" parentNodeActive="palletForkMovingPart"/>
+			<!--objectChange node="bucketLeftPhysics"          movingToolRotMaxActive="0" movingToolRotMinActive="0"/>
+			<objectChange node="bucketRightPhysics"         movingToolRotMaxActive="0" movingToolRotMinActive="0"/-->
+			<objectChange node="0>3|20|6" 					translationActive="0 0 -0.7"/>
+			<objectChange node="0>3|20|1|0" 				visibilityActive="false"/>
+			<objectChange node="0>3|20|6|1" 				visibilityInactive="false"/>
+			<objectChange node="0>3|20|7" 					visibilityInactive="false"/>
+			<objectChange node="clawJointLift"             	movingToolTransMinActive="7.48" />
+			<objectChange node="toolCameraRot" 				translationActive="0 0 0"/>
+			<objectChange node="toolCameraRef" 				translationActive="0 1 0"/>
+			<!--objectChange node="palletForkMovingPart"       movingToolTransMinInactive="0" movingToolTransMaxInactive="0"/-->
+			
+			<objectChange node="1>0|3|10|2" compoundChildActive="false"/>
+			<objectChange node="forkLeftColBack" 			compoundChildInactive="false"/>
+			<objectChange node="forkLeftColFront" 			compoundChildInactive="false"/>
+			<objectChange node="forkRightColBack" 			compoundChildInactive="false"/>
+			<objectChange node="forkRightColFront" 			compoundChildInactive="false"/>
+			<objectChange node="1>0|5|0|0|2" 				compoundChildInactive="false"/>
+			<objectChange node="1>0|5|0|0|3" 				compoundChildInactive="false"/>
+			<objectChange node="1>0|5|1|0" 					compoundChildInactive="false"/>
+			<objectChange node="1>0|5|1|1" 					compoundChildInactive="false"/>
+        </designConfiguration>
+		<designConfiguration name="$l10n_configuration_hook" price="0">
+			<objectChange node="configHook" 				visibilityInactive="false"/>
+			<objectChange node="configClamshell" 			visibilityActive="false"/>
+			<objectChange node="0>3|20|6|0|1" 				visibilityInactive="false"/>
+			<objectChange node="0>3|20|6|0|0|0" 			visibilityInactive="false"/>
+			<objectChange node="0>3|20|1|0" 				visibilityActive="false"/>
+			<objectChange node="0>3|20|6" 					translationActive="-0.085 -1.2 -0.71"/>
+			<objectChange node="1>0|3|10|0|4|1" 			visibilityActive="false"/>
+			<objectChange node="bigBagAttacherLeft"      	parentNodeActive="configHook" translationActive="0 -0.152 -0.022" rotationActive="0 -90 180" scaleActive="1.5 1.5 1.5"/>
+			<objectChange node="bigBagAttacherRight"      	arentNodeActive="configHook" translationActive="0 3 0" rotationActive="-90 90 -90"/>
+			<!--objectChange node="bucketLeftPhysics"          movingToolRotMaxActive="0" movingToolRotMinActive="0"/>
+			<objectChange node="bucketRightPhysics"         movingToolRotMaxActive="0" movingToolRotMinActive="0"/-->
+			<objectChange node="toolCameraRot" 				translationActive="1.22 1.83 0.81"/>
+			<objectChange node="toolCameraRef" 				translationActive="0 2.5 0"/>
+			<objectChange node="woodCrane_component2" 		centerOfMassActive="0 3 0" />
+			
+			<objectChange node="1>0|3|10|2" 				compoundChildActive="false"/>
+			<objectChange node="1>0|4|1" 					compoundChildInactive="false"/>
+        </designConfiguration>
+    </designConfigurations>
+	<design2Configurations >
+        <design2Configuration name="$l10n_configuration_extendedArm">
+            <objectChange node="0>3|17|0" 					visibilityActive="true"/>
+            <objectChange node="0>6|0|0|2|4|1" 				visibilityActive="true"/>
+            <objectChange node="0>6|0|0|2|3|0|11" 			compoundChildActive="true"/>
+			<dependentConfiguration name="inputAttacherJoint" index="1" />
+        </design2Configuration>
+		<design2Configuration name="$l10n_configuration_valueDefault" price="-10000">
+            <objectChange node="sideMarkerTop03" 			scaleActive="0 0 0" scaleInactive="1 1 1"/>
+            <objectChange node="sideMarkerTop04" 			scaleActive="0 0 0" scaleInactive="1 1 1"/>
+            <objectChange node="sideMarkerTop07" 			scaleActive="0 0 0" scaleInactive="1 1 1"/>
+            <objectChange node="sideMarkerTop08" 			scaleActive="0 0 0" scaleInactive="1 1 1"/>
+            <objectChange node="0>3|17|0" 					visibilityActive="false"/>
+			<objectChange node="0>3|16|0" 					translationActive="-4.5 0.97 9.29" translationInactive="-4.5 0.97 9.017"/>
+			<objectChange node="col01Parrent" 				translationActive="0.35 0 0" translationInactive="0 0 0"/>
+            <objectChange node="0>6|0|0|2|4|1" 				visibilityActive="false"/>
+            <objectChange node="tensionBeltsConfigStandart" visibilityActive="true" visibilityInactive="false"/>
+            <objectChange node="tensionBeltsConfigExtended" visibilityActive="false" visibilityInactive="true"/>
+            <objectChange node="0>6|0|0|2|3|0|11" 			compoundChildActive="false"/>
+			<!--objectChange node="clawMover" 				movingToolTransMinActive="-5" movingToolTransMinInactive="-18.3"/-->
+			<objectChange node="steelDropDeck_main_component1" 	massActive="33000" />
+			<dependentConfiguration name="inputAttacherJoint" 	index="2" />
+        </design2Configuration>
+    </design2Configurations>
+    <dynamicallyLoadedParts>
+        <dynamicallyLoadedPart node="0" linkNode="extinguisher" filename="$data/shared/assets/extinguisher.i3d"/>
+    </dynamicallyLoadedParts>
+	<wheels>
+        <wheelConfigurations>
+            <wheelConfiguration name="$l10n_configuration_valueDefault" price="0" brand="CONTINENTAL" saveId="CONTINENTAL_DEFAULT">
+                <wheels>
+                    <wheel filename="$data/shared/wheels/tires/continental/contiUrbanHA3/275_70R22_5.xml" configId="dual" isLeft="true" hasTireTracks="true">
+                        <physics tipOcclusionAreaGroupId="1" restLoad="1.6" repr="wheelFrontLeft"  forcePointRatio="0.5" initialCompression="10" suspTravel="0.25" spring="250" damper="120" xOffset="-0.05" yOffset="0.02"/>
+                        <innerRim filename="$data/shared/wheels/hubs/hubTrucks.i3d" nodeLeft="9|0" nodeRight="9|1" widthAndDiam="20 21" offset="0.065"/>
+                        <additionalWheel filename="$data/shared/wheels/tires/continental/contiUrbanHA3/275_70R22_5.xml" configId="dualRim" offset="0.07">
+                            <innerRim filename="$data/shared/wheels/hubs/hubTrucks.i3d" nodeLeft="9|1" nodeRight="9|0" widthAndDiam="20 21" offset="-0.075"/>
+                        </additionalWheel>
+                    </wheel>
+                    <wheel filename="$data/shared/wheels/tires/continental/contiUrbanHA3/275_70R22_5.xml" configId="dual" isLeft="false" hasTireTracks="true">
+                        <physics tipOcclusionAreaGroupId="1" restLoad="1.6" repr="wheelFrontRight" forcePointRatio="0.5" initialCompression="10" suspTravel="0.25" spring="250" damper="120" xOffset="-0.05" yOffset="0.02"/>
+                        <innerRim filename="$data/shared/wheels/hubs/hubTrucks.i3d" nodeLeft="9|0" nodeRight="9|1" widthAndDiam="20 21" offset="0.065"/>
+                        <additionalWheel filename="$data/shared/wheels/tires/continental/contiUrbanHA3/275_70R22_5.xml" configId="dualRim" offset="0.07">
+                            <innerRim filename="$data/shared/wheels/hubs/hubTrucks.i3d" nodeLeft="9|1" nodeRight="9|0" widthAndDiam="20 21" offset="-0.075"/>
+                        </additionalWheel>
+                    </wheel>
+                    <wheel filename="$data/shared/wheels/tires/continental/contiUrbanHA3/275_70R22_5.xml" configId="dual" isLeft="true" hasTireTracks="true" hasParticles="true">
+                        <physics tipOcclusionAreaGroupId="1" restLoad="1.6" repr="wheelBackLeft"   forcePointRatio="0.5" initialCompression="10" suspTravel="0.25" spring="250" damper="120" xOffset="-0.05" yOffset="0.02"/>
+                        <innerRim filename="$data/shared/wheels/hubs/hubTrucks.i3d" nodeLeft="9|0" nodeRight="9|1" widthAndDiam="20 21" offset="0.065"/>
+                        <additionalWheel filename="$data/shared/wheels/tires/continental/contiUrbanHA3/275_70R22_5.xml" configId="dualRim" offset="0.07">
+                            <innerRim filename="$data/shared/wheels/hubs/hubTrucks.i3d" nodeLeft="9|1" nodeRight="9|0" widthAndDiam="20 21" offset="-0.075"/>
+                        </additionalWheel>
+                    </wheel>
+                    <wheel filename="$data/shared/wheels/tires/continental/contiUrbanHA3/275_70R22_5.xml" configId="dual" isLeft="false" hasTireTracks="true" hasParticles="true">
+                        <physics tipOcclusionAreaGroupId="1" restLoad="1.6" repr="wheelBackRight"  forcePointRatio="0.5" initialCompression="10" suspTravel="0.25" spring="250" damper="120" xOffset="-0.05" yOffset="0.02"/>
+                        <innerRim filename="$data/shared/wheels/hubs/hubTrucks.i3d" nodeLeft="9|0" nodeRight="9|1" widthAndDiam="20 21" offset="0.065"/>
+                        <additionalWheel filename="$data/shared/wheels/tires/continental/contiUrbanHA3/275_70R22_5.xml" configId="dualRim" offset="0.07">
+                            <innerRim filename="$data/shared/wheels/hubs/hubTrucks.i3d" nodeLeft="9|1" nodeRight="9|0" widthAndDiam="20 21" offset="-0.075"/>
+                        </additionalWheel>
+                    </wheel>
+                </wheels>
+            </wheelConfiguration>
+        </wheelConfigurations>
+        <hubs>
+            <hub linkNode="wheelFrontLeft"    filename="$data/shared/wheels/hubs/hub_n10_5.xml" isLeft="true"  scale="0.32 0.32 0.32" offset="0.175"/>
+            <hub linkNode="wheelFrontRight"   filename="$data/shared/wheels/hubs/hub_n10_5.xml" isLeft="false" scale="0.32 0.32 0.32" offset="0.175"/>
+            <hub linkNode="wheelBackLeft"     filename="$data/shared/wheels/hubs/hub_n10_5.xml" isLeft="true"  scale="0.32 0.32 0.32" offset="0.175"/>
+            <hub linkNode="wheelBackRight"    filename="$data/shared/wheels/hubs/hub_n10_5.xml" isLeft="false" scale="0.32 0.32 0.32" offset="0.175"/>
+        </hubs>
+    </wheels>
+    <attacherJoints comboDuration="2">
+        <attacherJointConfigurations>
+            <attacherJointConfiguration name="1"> <!-- bigBagAttacher -->
+				<attacherJoint node="bigBagAttacherJointLeft" jointType="bigBag" rootNode="woodCrane_component2" allowFoldingWhileAttached="false" allowsJointLimitMovement="false" allowsLowering="false" lowerRotLimit="5 5 90" upperRotLimit="5 5 90" upperTransLimit="0 0 0" lowerTransLimit="0 0 0" rotLimitSpring="7500 7500 7500" rotLimitDamping="1 1 1" transLimitSpring="7500 7500 7500" transLimitDamping="1 1 1">
+					<schema position="1 -0.3" rotation="0" invertX="true" />
+				</attacherJoint>
+				<attacherJoint node="bigBagAttacherJointRight" jointType="bigBag" rootNode="woodCrane_component2" allowFoldingWhileAttached="false" allowsJointLimitMovement="false" allowsLowering="false" lowerRotLimit="5 5 90" upperRotLimit="5 5 90" upperTransLimit="0 0 0" lowerTransLimit="0 0 0" rotLimitSpring="7500 7500 7500" rotLimitDamping="1 1 1" transLimitSpring="7500 7500 7500" transLimitDamping="1 1 1">
+					<schema position="2 -0.3" rotation="0" invertX="true" />
+				</attacherJoint>
+            </attacherJointConfiguration>
+            <attacherJointConfiguration name="2"> <!-- bigBagAttacher and tools-->
+				<attacherJoint node="bigBagAttacherJointLeft" disabledByAttacherJoints="2 3" jointType="bigBag" rootNode="woodCrane_component2" allowFoldingWhileAttached="false" allowsJointLimitMovement="false" allowsLowering="false" lowerRotLimit="5 5 90" upperRotLimit="5 5 90" upperTransLimit="0 0 0" lowerTransLimit="0 0 0" rotLimitSpring="7500 7500 7500" rotLimitDamping="1 1 1" transLimitSpring="7500 7500 7500" transLimitDamping="1 1 1">
+					<schema position="1 -0.3" rotation="0" invertX="true" />
+				</attacherJoint>
+				<attacherJoint node="woodCraneAttacher" disabledByAttacherJoints="1 3" jointType="woodCraneTool" rootNode="woodCrane_component2" allowFoldingWhileAttached="false" allowsJointLimitMovement="false" allowsLowering="false" rotLimitSpring="7500 7500 7500" rotLimitDamping="5 5 5" transLimitSpring="7500 7500 7500" transLimitDamping="5 5 5" delayedObjectChangesOnAttach="true">
+                    <schema position="1 -0.3" rotation="0" invertX="true" />
+                    <subType name="excavatorFastCoupler"  subTypeShowWarning="true"/>
+					<objectChange node="configHook" 	visibilityActive="false" visibilityInactive="true"/>
+					<objectChange node="woodCrane_component2" 		centerOfMassActive="0 3 0"/>
+                </attacherJoint>
+				<attacherJoint node="quickHitchAttacher" disabledByAttacherJoints="2 3" jointType="wheelLoader" rootNode="woodCrane_component2" allowFoldingWhileAttached="false" allowsJointLimitMovement="false" allowsLowering="false" rotLimitSpring="7500 7500 7500" rotLimitDamping="5 5 5" transLimitSpring="7500 7500 7500" transLimitDamping="5 5 5" delayedObjectChangesOnAttach="true">
+                    <schema position="1 -0.3" rotation="0" invertX="true" />
+                    <subType name="excavatorFastCoupler"  subTypeShowWarning="true"/>
+					<objectChange node="configHook" 	visibilityActive="false" visibilityInactive="true"/>
+					<objectChange node="woodCrane_component2" 		centerOfMassActive="0 3 0"/>
+                </attacherJoint>
+            </attacherJointConfiguration>
+            <attacherJointConfiguration name="3">
+            </attacherJointConfiguration>
+        </attacherJointConfigurations>
+    </attacherJoints>
+	<attachable allowFoldingWhileAttached="false">
+		<inputAttacherJointConfigurations>
+			<inputAttacherJointConfiguration>
+				<inputAttacherJoint node="attacherJoint" jointType="semitrailer" attacherHeight="1.33">
+					<objectChange node="clawMover" movingToolTransMinInactive="-18.3"/>
+				</inputAttacherJoint>
+			</inputAttacherJointConfiguration>
+			<inputAttacherJointConfiguration>
+				<inputAttacherJoint node="attacherJoint" jointType="semitrailer" attacherHeight="1.33">
+					<objectChange node="clawMover" movingToolTransMinInactive="-5"/>
+				</inputAttacherJoint>
+			</inputAttacherJointConfiguration>
+		</inputAttacherJointConfigurations>
+        <support animationName="moveSupport"/>
+        <brakeForce force="3"/>
+		<power requiresExternalPower="false"/>
+    </attachable>
+	<enterable isTabbable="true" >
+        <enterReferenceNode node="enterReferencePoint"/>
+        <exitPoint node="exitPoint"/>
+        <cameras>
+            <camera node="outdoorCamera" rotatable="true" rotateNode="outdoorCameraTarget" limit="true" useWorldXZRotation="true" rotMinX="-1.4" rotMaxX="1" transMin="9.5" transMax="40"/>
+            <camera node="indoorCamera" rotatable="true" limit="true" rotMinX="-1.1" rotMaxX="0.4" transMin="0" transMax="0" isInside="true" shadowFocusBox="shadowFocusBox"/>
+            <camera node="toolCamera" esetCameraOnVehicleSwitch="false"  rotatable="false" useWorldXZRotation="false" useMirror="false" isInside="false" allowHeadTracking="true"/>
+        </cameras>
+        <characterNode node="playerSkin" cameraMinDistance="1.5" spineRotation="-90 0 90" >
+            <target ikChain="rightFoot" targetNode="playerRightFootTarget"/>
+            <target ikChain="leftFoot" targetNode="playerLeftFootTarget"/>
+            <target ikChain="rightArm" targetNode="playerRightHandTarget" poseId="narrowFingers"/>
+            <target ikChain="leftArm" targetNode="playerLeftHandTarget" poseId="narrowFingers"/>
+        </characterNode>
+    </enterable>
+    <lights>
+		<states>
+            <state lightTypes="0"/>
+            <state lightTypes="0 2"/>
+            <state lightTypes="0 2 1"/>
+		</states>
+        <realLights>
+            <high>
+                <light node="backLightsHigh1" lightTypes="0"/>
+                <brakeLight node="backLightsHigh1"/>
+                <turnLightLeft node="turnLightLeftBack"/>
+                <turnLightRight node="turnLightRightBack"/>
+				<light node="0>6|0|0|2|0|8|0|0" lightTypes="2"/>
+				<light node="0>6|0|0|2|0|8|0|1" lightTypes="2"/>
+				<light node="0>6|0|0|2|0|8|0|2" lightTypes="1"/>
+            </high>
+        </realLights>
+		<staticLightCompounds>
+            <staticLightCompound>
+                <node node="steelDropDeckLights_static" intensity="15"/>
+                <node node="steelDropDeckLightsGlass_static" intensity="1"/>
+            </staticLightCompound>
+        </staticLightCompounds>
+		<sharedLight linkNode="workLight01" node="0" lightTypes="2" filename="$data/shared/assets/lights/hella/hellaWorkingLight06.xml">
+			<rotationNode name="rotationNode1" rotation="-15 0 0" />
+        </sharedLight>
+		<sharedLight linkNode="workLight02" node="0" lightTypes="2" filename="$data/shared/assets/lights/hella/hellaWorkingLight06.xml">
+			<rotationNode name="rotationNode1" rotation="-15 0 0" />
+        </sharedLight>
+		<sharedLight linkNode="workLight03" node="0" lightTypes="2" filename="$data/shared/assets/lights/hella/hellaWorkingLight06.xml">
+			<rotationNode name="rotationNode1" rotation="35 0 0" />
+        </sharedLight>
+		<sharedLight linkNode="workLight04" node="0" lightTypes="2" filename="$data/shared/assets/lights/hella/hellaWorkingLight06.xml">
+			<rotationNode name="rotationNode1" rotation="35 0 0" />
+        </sharedLight>
+		<sharedLight linkNode="workLightBack01" node="0" lightTypes="1" filename="$data/shared/assets/lights/hella/hellaWorkingLight06.xml">
+			<rotationNode name="rotationNode1" rotation="35 0 0" />
+        </sharedLight>
+		<sharedLight linkNode="workLightBack02" node="0" lightTypes="1" filename="$data/shared/assets/lights/hella/hellaWorkingLight06.xml">
+			<rotationNode name="rotationNode1" rotation="35 0 0" />
+        </sharedLight>
+		<sharedLight linkNode="sideMarkerRed01" lightTypes="0" filename="$data/shared/assets/lights/lizard/sideMarker05Red.xml" />
+		<sharedLight linkNode="sideMarkerRed02" lightTypes="0" filename="$data/shared/assets/lights/lizard/sideMarker05Red.xml" />
+		<sharedLight linkNode="sideMarkerRed03" lightTypes="0" filename="$data/shared/assets/lights/lizard/sideMarker05Red.xml" />
+		<sharedLight linkNode="sideMarkerRed04" lightTypes="0" filename="$data/shared/assets/lights/lizard/sideMarker05Red.xml" />
+		<sharedLight linkNode="sideMarkerRed05" lightTypes="0" filename="$data/shared/assets/lights/lizard/sideMarker05Red.xml" />
+		<sharedLight linkNode="sideMarkerRed06" lightTypes="0" filename="$data/shared/assets/lights/lizard/sideMarker05Red.xml" />
+		<sharedLight linkNode="sideMarkerTop01" lightTypes="0" filename="$data/shared/assets/lights/lizard/sideMarker05Red.xml" />
+		<sharedLight linkNode="sideMarkerTop02" lightTypes="0" filename="$data/shared/assets/lights/lizard/sideMarker05Red.xml" />
+		<sharedLight linkNode="sideMarkerTop03" lightTypes="0" filename="$data/shared/assets/lights/lizard/sideMarker05Red.xml" />
+		<sharedLight linkNode="sideMarkerTop04" lightTypes="0" filename="$data/shared/assets/lights/lizard/sideMarker05Red.xml" />
+		<sharedLight linkNode="sideMarkerTop05" lightTypes="0" filename="$data/shared/assets/lights/lizard/sideMarker05Red.xml" />
+		<sharedLight linkNode="sideMarkerTop06" lightTypes="0" filename="$data/shared/assets/lights/lizard/sideMarker05Red.xml" />
+		<sharedLight linkNode="sideMarkerTop07" lightTypes="0" filename="$data/shared/assets/lights/lizard/sideMarker05Red.xml" />
+		<sharedLight linkNode="sideMarkerTop08" lightTypes="0" filename="$data/shared/assets/lights/lizard/sideMarker05Red.xml" />
+		<beaconLights>
+            <beaconLight node="beaconLight01" filename="$data/shared/assets/beaconLights/lizard/beaconLight01.xml"/>
+            <beaconLight node="beaconLight02" filename="$data/shared/assets/beaconLights/lizard/beaconLight01.xml"/>
+            <beaconLight node="beaconLight03" filename="$data/shared/assets/beaconLights/lizard/beaconLight01.xml"/>
+            <beaconLight node="beaconLight04" filename="$data/shared/assets/beaconLights/lizard/beaconLight01.xml"/>
+        </beaconLights>
+		<dashboards>
+			<dashboard displayType="EMITTER" valueType="lightState" node="cabinDecalsLight" intensity="0.3" lightTypes="0" roups="MOTOR_ACTIVE"/>
+			<dashboard displayType="EMITTER" valueType="lightState" node="worklightFrontDecal" intensity="0.3" lightTypes="2" roups="MOTOR_ACTIVE"/>
+			<dashboard displayType="EMITTER" valueType="lightState" node="worklightBackDecal" intensity="0.3" lightTypes="1" roups="MOTOR_ACTIVE"/>
+			<dashboard displayType="EMITTER" valueType="beaconLight" node="beaconLightDecal" intensity="0.3" lightTypes="0" roups="MOTOR_ACTIVE"/>
+			<dashboard displayType="EMITTER" valueType="turnLightHazard" node="turnLightHazardDecal" intensity="0.3" lightTypes="0" roups="MOTOR_ACTIVE"/>
+			<dashboard displayType="EMITTER" valueType="lightState" node="highBeamLightDecal" intensity="0.3" lightTypes="3" roups="MOTOR_ACTIVE"/>
+        </dashboards>
+    </lights>
+	<licensePlates>
+        <licensePlate node="licensePlateBack" position="BACK" preferedType="SQUARISH" placementArea="0.13 0.18 0.04 0.18"/>
+    </licensePlates>
+    <foldable>
+        <foldingConfigurations>
+            <foldingConfiguration>
+                <foldingParts loadMovingToolStatesMaxLimit="1" loadMovingToolStatesMinLimit="0">
+                    <foldingPart animationName="folding" speedScale="0.8"/>
+                </foldingParts>
+            </foldingConfiguration>
+        </foldingConfigurations>
+    </foldable>
+    <connectionHoses>
+		<hose inputAttacherJointIndices="1" type="airDoubleRed"    node="airRed"    length="1.3" diameter="0.015" straighteningFactor="1" outgoingAdapter="DEFAULT" socket="air_red"/>
+        <hose inputAttacherJointIndices="1" type="airDoubleYellow" node="airYellow" length="1.3" diameter="0.015" straighteningFactor="1" outgoingAdapter="DEFAULT" socket="air_yellow"/>
+        <hose inputAttacherJointIndices="1" type="electric"        node="electric"  length="1.3" diameter="0.008" straighteningFactor="1" outgoingAdapter="DEFAULT">
+            <objectChange node="electricCover" rotationActive="-70 0 0" rotationInactive="0 0 0"/>
+        </hose>
+		<localHose>
+            <hose type="hydraulicIn"  node="1>0|2|1|3"  length="0.3" diameter="0.02" minCenterPointAngle="30" straighteningFactor="1" isTwoPointHose="true"/>
+            <target type="CABLE_BOUNDLE" node="1>0|2|4" straighteningFactor="3"/>
+        </localHose>
+		<localHose>
+            <hose type="hydraulicIn"  node="1>0|2|1|4"  length="0.3" diameter="0.02" minCenterPointAngle="30" straighteningFactor="1" isTwoPointHose="true"/>
+            <target type="CABLE_BOUNDLE" node="1>0|2|5" straighteningFactor="3"/>
+        </localHose>
+		<localHose>
+            <hose type="hydraulicIn"  node="1>0|2|0|3"  length="0.3" diameter="0.02" minCenterPointAngle="30" straighteningFactor="1" isTwoPointHose="true"/>
+            <target type="CABLE_BOUNDLE" node="1>0|2|6" straighteningFactor="3"/>
+        </localHose>
+		<localHose>
+            <hose type="hydraulicIn"  node="1>0|2|0|4"  length="0.3" diameter="0.02" minCenterPointAngle="30" straighteningFactor="1" isTwoPointHose="true"/>
+            <target type="CABLE_BOUNDLE" node="1>0|2|7" straighteningFactor="3"/>
+        </localHose>
+		<!-- clamshell hydraulic hoses -->
+		<localHose>
+            <hose type="hydraulicIn"  node="1>0|3|6|0"  length="0.5" diameter="0.03" minCenterPointAngle="30" straighteningFactor="1.5" isTwoPointHose="true"/>
+            <target type="CABLE_BOUNDLE" node="1>0|3|2|1" straighteningFactor="1"/>
+        </localHose>
+		<localHose>
+            <hose type="hydraulicIn"  node="1>0|3|6|1"  length="0.5" diameter="0.03" minCenterPointAngle="30" straighteningFactor="1.5" isTwoPointHose="true"/>
+            <target type="CABLE_BOUNDLE" node="1>0|3|2|2" straighteningFactor="1"/>
+        </localHose>
+		<localHose>
+            <hose type="hydraulicIn"  node="1>0|3|6|2"  length="0.5" diameter="0.03" minCenterPointAngle="30" straighteningFactor="1.5" isTwoPointHose="true"/>
+            <target type="CABLE_BOUNDLE" node="1>0|3|3|1" straighteningFactor="1"/>
+        </localHose>
+		<localHose>
+            <hose type="hydraulicIn"  node="1>0|3|6|3"  length="0.5" diameter="0.03" minCenterPointAngle="30" straighteningFactor="1.5" isTwoPointHose="true"/>
+            <target type="CABLE_BOUNDLE" node="1>0|3|3|2" straighteningFactor="1"/>
+        </localHose>
+    </connectionHoses>
+    <animations>
+        <animation name="folding">
+			<part node="4>0|0" startTime="0" duration="0.5" startTrans="0 0 0" endTrans="-0.3 0 -2.5"/>
+			<part node="4>0|0" startTime="0.5" duration="0.5" startTrans="-0.3 0 -2.5" endTrans="-0.3 -0.75 -2.5"/>
+			<part node="4>0|1" startTime="0" duration="0.5" startTrans="0 0 0" endTrans="0.3 0 -2.5"/>
+			<part node="4>0|1" startTime="0.5" duration="0.5" startTrans="0.3 0 -2.5" endTrans="0.3 -0.75 -2.5"/>
+			<part node="4>0|2" startTime="0" duration="0.5" startTrans="0 0 0" endTrans="-0.3 0 2.5"/>
+			<part node="4>0|2" startTime="0.5" duration="0.5" startTrans="-0.3 0 2.5" endTrans="-0.3 -0.75 2.5"/>
+			<part node="4>0|3" startTime="0" duration="0.5" startTrans="0 0 0" endTrans="0.3 0 2.5"/>
+			<part node="4>0|3" startTime="0.5" duration="0.5" startTrans="0.3 0 2.5" endTrans="0.3 -0.75 2.5"/>
+			<part node="4>0|4" startTime="0" duration="0.2" startTrans="0.583 0.614 -4.564" endTrans="0.583 -0.7 -4.2"/>
+			<part node="4>0|6" startTime="0" duration="0.2" startTrans="0.583 0.228 -4.564" endTrans="0.583 -0.7 -4.2"/>
+			<part node="4>0|5" startTime="0" duration="0.2" startTrans="0 0.55 6.238" endTrans="0 -0.771 3.394"/>
+			<part node="4>0|7" startTime="0" duration="0.2" startTrans="0 0.284 2.696" endTrans="0 -0.771 3.1"/>
+			<part node="4>0|8" startTime="0" duration="0.2" startTrans="0 -0.264 -7.14" endTrans="0 -0.67 -4.944"/>
+			<part node="4>0|11" startTime="0" duration="0.2" startTrans="0 2.065 8.698" endTrans="0 1.3 8.698"/>
+			<part node="4>0|11" startTime="0" duration="0.2" startRot="0 0 0" endRot="-90 0 0"/>
+			
+			<part node="craneArea" startTime="0" duration="0.5" startVisibility="false" endVisibility="true"/>
+			<part node="craneArea" startTime="0.5" duration="0.5" startVisibility="true" endVisibility="false"/>
+			<part node="craneArea" startTime="1" duration="0.5" startVisibility="false" endVisibility="true"/>
+			<part node="craneArea" startTime="1.5" duration="0.5" startVisibility="true" endVisibility="false"/>
+			<part node="craneArea" startTime="2" duration="0.5" startVisibility="false" endVisibility="true"/>
+			<part node="craneArea" startTime="2.5" duration="0.5" startVisibility="true" endVisibility="false"/>
+			<part node="tensionBelts" startTime="0" duration="0.1" startVisibility="true" endVisibility="false"/>
+			
+			<part node="0>0" startTime="1.42" duration="8.05" startTrans="0 0 0" endTrans="0 -10 0" diresction="1"/>
+			<part node="0>3" startTime="1.5" duration="8" startTrans="0 0 0" endTrans="0 -10 0"/>
+			<part node="0>0" startTime="9.7" duration="0.1" startVisibility="true" endVisibility="false"/>
+			<part node="0>3" startTime="9.5" duration="0.1" startVisibility="true" endVisibility="false"/>
+			<part node="supportArmColPart" startTime="1.5" duration="9" startTrans="0 0.25 5.561" endTrans="0 11.13 5.561"/>
+			<part node="railL1" startTime="1" duration="0.1" startVisibility="true" endVisibility="false"/>
+			<part node="railL1" startTime="1.1" duration="0.1" startTrans="-7.55 0.351 -11.72" endTrans="0 -1.1 0.85"/>
+			<part node="railL1" startTime="2" duration="0.1" startVisibility="false" endVisibility="true"/>
+			<part node="railL2" startTime="2" duration="0.1" startVisibility="true" endVisibility="false"/>
+			<part node="railL2" startTime="2.1" duration="0.1" startTrans="-7.749 0.351 -0.089" endTrans="0 -1.1 0.85"/>
+			<part node="railL2" startTime="3" duration="0.1" startVisibility="false" endVisibility="true"/>
+			<part node="railL3" startTime="3" duration="0.1" startVisibility="true" endVisibility="false"/>
+			<part node="railL3" startTime="3.1" duration="0.1" startTrans="-8.24 0.351 11.55" endTrans="0 -1.1 0.85"/>
+			<part node="railL3" startTime="4" duration="0.1" startVisibility="false" endVisibility="true"/>
+			<part node="railR1" startTime="1" duration="0.1" startVisibility="true" endVisibility="false"/>
+			<part node="railR1" startTime="1.1" duration="0.1" startTrans="8.42 0.351 -11.72" endTrans="0 -1.1 0.85"/>
+			<part node="railR1" startTime="2" duration="0.1" startVisibility="false" endVisibility="true"/>
+			<part node="railR2" startTime="2" duration="0.1" startVisibility="true" endVisibility="false"/>
+			<part node="railR2" startTime="2.1" duration="0.1" startTrans="7.811 0.351 -0.089" endTrans="0 -1.1 0.85"/>
+			<part node="railR2" startTime="3" duration="0.1" startVisibility="false" endVisibility="true"/>
+			<part node="railR3" startTime="3" duration="0.1" startVisibility="true" endVisibility="false"/>
+			<part node="railR3" startTime="3.1" duration="0.1" startTrans="7.171 0.351 11.539" endTrans="0 -1.1 0.85"/>
+			<part node="railR3" startTime="4" duration="0.1" startVisibility="false" endVisibility="true"/>
+			<part node="left1" startTime="4" duration="0.1" startVisibility="true" endVisibility="false"/>
+			<part node="left1" startTime="4.1" duration="0.1" startTrans="-7.939 0.38 5.795" endTrans="0 -1.1 0.85"/>
+			<part node="left1" startTime="5" duration="0.1" startVisibility="false" endVisibility="true"/>
+			<part node="left2" startTime="5" duration="0.1" startVisibility="true" endVisibility="false"/>
+			<part node="left2" startTime="5.1" duration="0.1" startTrans="-2.88 9.589 -6.97" endTrans="0 -1.1 0.85" startRot="79.312 6.887 -91.655" endRot="0 0 0"/>
+			<part node="left2" startTime="6" duration="0.1" startVisibility="false" endVisibility="true"/>
+			<part node="left3" startTime="5" duration="0.1" startVisibility="true" endVisibility="false"/>
+			<part node="left3" startTime="5.1" duration="0.1" startTrans="-8.458 -1.33 4.727" endTrans="0 -1.1 0.85" startRot="-79.29 -7.475 -0.096" endRot="0 0 0"/>
+			<part node="left3" startTime="6" duration="0.1" startVisibility="false" endVisibility="true"/>
+			<part node="left4" startTime="6" duration="0.1" startVisibility="true" endVisibility="false"/>
+			<part node="left4" startTime="6.1" duration="0.1" startTrans="-3.439 9.743 -8.04" endTrans="0 -1.1 0.85" startRot="79.39 0.167 -90.39" endRot="0 0 0"/>
+			<part node="left4" startTime="7" duration="0.1" startVisibility="false" endVisibility="true"/>
+			<part node="left5" startTime="6" duration="0.1" startVisibility="true" endVisibility="false"/>
+			<part node="left5" startTime="6.1" duration="0.1" startTrans="-8.323 -1.33 5.7" endTrans="0 -1.1 0.85" startRot="-79.33 -0.289 0" endRot="0 0 0"/>
+			<part node="left5" startTime="7" duration="0.1" startVisibility="false" endVisibility="true"/>
+			<part node="right1" startTime="4" duration="0.1" startVisibility="true" endVisibility="false"/>
+			<part node="right1" startTime="4.1" duration="0.1" startTrans="7.49 0.38 5.795" endTrans="0 -1.1 0.85"/>
+			<part node="right1" startTime="5" duration="0.1" startVisibility="false" endVisibility="true"/>
+			<part node="right2" startTime="5" duration="0.1" startVisibility="true" endVisibility="false"/>
+			<part node="right2" startTime="5.1" duration="0.1" startTrans="3.069 -6.931 4.09" endTrans="0 -1.1 0.85" startRot="-100.937 7.484 -90" endRot="0 0 0"/>
+			<part node="right2" startTime="6" duration="0.1" startVisibility="false" endVisibility="true"/>
+			<part node="right3" startTime="5" duration="0.1" startVisibility="true" endVisibility="false"/>
+			<part node="right3" startTime="5.1" duration="0.1" startTrans="7.55 -1.442 4.94" endTrans="0 -1.1 0.85" startRot="-79.08 6.751 0.104" endRot="0 0 0"/>
+			<part node="right3" startTime="6" duration="0.1" startVisibility="false" endVisibility="true"/>
+			<part node="right4" startTime="6" duration="0.1" startVisibility="true" endVisibility="false"/>
+			<part node="right4" startTime="6.1" duration="0.1" startTrans="3.49 -7 5.31" endTrans="0 -1.1 0.85" startRot="-100.186 0.073 -88.661" endRot="0 0 0"/>
+			<part node="right4" startTime="7" duration="0.1" startVisibility="false" endVisibility="true"/>
+			<part node="right5" startTime="6" duration="0.1" startVisibility="true" endVisibility="false"/>
+			<part node="right5" startTime="6.1" duration="0.1" startTrans="7.95 -1.35 5.811" endTrans="0 -1.1 0.85" startRot="-79.303 -0.321 0" endRot="0 0 0"/>
+			<part node="right5" startTime="7" duration="0.1" startVisibility="false" endVisibility="true"/>
+			<part node="upperLeft" startTime="7" duration="0.1" startVisibility="true" endVisibility="false"/>
+			<part node="upperLeft" startTime="7.1" duration="0.1" startTrans="0.55 -8.93 0.12" endTrans="0 -1.1 0.85" startRot="0 90 0" endRot="0 0 0"/>
+			<part node="upperLeft" startTime="8" duration="0.1" startVisibility="false" endVisibility="true"/>
+			<part node="upperRight" startTime="8" duration="0.1" startVisibility="true" endVisibility="false"/>
+			<part node="upperRight" startTime="8.1" duration="0.1" startTrans="-0.227 16.021 -14.177" endTrans="0 -1.1 0.85" startRot="-180 90 0" endRot="0 0 0"/>
+			<part node="upperRight" startTime="9" duration="0.1" startVisibility="false" endVisibility="true"/>
+			<part node="cab1" startTime="9" duration="0.1" startVisibility="true" endVisibility="false"/>
+			<part node="cab1" startTime="9.1" duration="0.1" startTrans="8.22 1.21 4.521" endTrans="0 -1.1 0.85" startRot="-90 0 180" endRot="0 0 0"/>
+			<part node="cab1" startTime="9.5" duration="0.1" startVisibility="false" endVisibility="true"/>
+			<part node="cab2" startTime="9" duration="0.1" startVisibility="true" endVisibility="false"/>
+			<part node="cab2" startTime="9.1" duration="0.1" startTrans="-0.866 13.15 3.17" endTrans="0 -1.1 0.85" startRot="-180 90 0" endRot="0 0 0"/>
+			<part node="cab2" startTime="9.5" duration="0.1" startVisibility="false" endVisibility="true"/>
+			<part node="heads" startTime="9" duration="0.1" startVisibility="true" endVisibility="false"/>
+			
+           
+            <part node="0>6|0|0" startTime="0" duration="0.1" startTrans="0 0 0" endTrans="0 0 0"/>
+			<!--part componentIndex="1" startTime="0" endTime="0.5" startCenterOfMass="0 0.7 -1" endCenterOfMass="0 1.7 1"/-->
+			<part componentIndex="1" startTime="0" endTime="0.5" startCenterOfMass="0 0.7 -1" endCenterOfMass="0 0 0"/>
+			<part componentIndex="1" startTime="1.5" duration="8" startCenterOfMass="0 0 0" endCenterOfMass="0 -10 0"/>
+			<!--part componentIndex="1" startTime="1.5" duration="3" startMass="35000" endMass="300000"/-->
+			<part componentIndex="1" startTime="1.5" duration="0.1" startMass="35000" endMass="20000"/>
+			<part componentIndex="1" startTime="10" duration="0.1" startMass="20000" endMass="600000"/>
+			<part componentIndex="2" startTime="10.4" duration="0.1" startMass="10" endMass="6000"/>
+			<part componentIndex="3" startTime="10.4" duration="0.1" startMass="10" endMass="1000"/>
+			<part componentIndex="4" startTime="10.4" duration="0.1" startMass="10" endMass="1000"/>
+            <part node="clawJoint" startTime="0" duration="1" startTrans="0 5.5 -4.5" endTrans="0 5.5 -4.5" startRot="-180 90 -180" endRot="-180 90 -180"/>
+            <part node="clawJoint" 			startTime="8.5" duration="0.3" startTrans="0 5.5 -4.5" endTrans="0 0 0"/>
+            <part node="clawJointLeft"		startTime="10" duration="0.5" startRot="0 0 -30" endRot="0 0 -30"/>
+            <part node="clawJointRight" 	startTime="10" duration="0.5" startRot="0 0 30" endRot="0 0 30"/>
+            <part node="bucketLeftPhysics" 	startTime="10" duration="0.5" startRot="83.5 0 0" endRot="83.5 0 0"/>
+            <part node="bucketRightPhysics" 	startTime="10" duration="0.5" startRot="-83.5 0 0" endRot="-83.5 0 0"/>
+			<part node="craneMovingFrame" 	startTime="10" duration="0.5" startTrans="9 0 0" endTrans="9 0 0"/>
+			<part node="clawMover" 			startTime="10" duration="0.5" startTrans="-0.06 3.681 7.239" endTrans="-0.06 3.681 7.239"/>
+			<part node="palletForkMovingPart" 			startTime="10" duration="0.5" startTrans="0 0.2 0" endTrans="0 0.2 0"/>
+			<part node="clawJointLift" 			startTime="10" duration="0.5" startTrans="12 10 10" endTrans="12 10 10"/>
+			<part node="clawJointRot" startTime="9" duration="0.5" startRot="0 0 0" endRot="0 0 0"/>
+			<part node="0>6|0|0" 	startTime="9.5" duration="0.1" startVisibility="false" endVisibility="true"/>
+			<part node="1>0" 	startTime="9.5" duration="0.1" startVisibility="false" endVisibility="true"/>
+			<part node="2>0" 	startTime="9.5" duration="0.1" startVisibility="false" endVisibility="true"/>
+			<part node="3>0" 	startTime="9.5" duration="0.1" startVisibility="false" endVisibility="true"/>
+			
+			
+			<part node="0>4" startTime="0" duration="0.5" startTrans="0 1.585 -0.79" endTrans="-0.5 1.585 -0.79" startScale="1 1 1" endScale="1 1 1"/>
+			<part node="0>4" startTime="0.5" duration="9" startTrans="-0.5 1.585 -0.79" endTrans="-0.5 -9.6 -0.79"/>
+			<part node="0>4" startTime="10" duration="0.5" startTrans="-0.5 -9.6 -0.79" endTrans="0 1 0" startScale="1 1 1" endScale="1 1 1"/>
+			<part node="0>5" startTime="0" duration="0.5" startTrans="0 1.585 -0.79" endTrans="0.5 1.585 -0.79" startScale="1 1 1" endScale="1 1 1"/>
+			<part node="0>5" startTime="0.5" duration="9" startTrans="0.5 1.585 -0.79" endTrans="0.5 -9.6 -0.79"/>
+			<part node="0>5" startTime="10" duration="0.5" startTrans="0.5 -9.6 -0.79" endTrans="0 1 0" startScale="1 1 1" endScale="1 1 1"/>
+			
+			<part node="outdoorCameraTarget" startTime="1.5" duration="8" startTrans="0 9 2.5" endTrans="0 -1 2.5"/>
+			<part node="outdoorCameraTarget" startTime="9.5" duration="1" startTrans="0 -1 2.5" endTrans="0 1 -1.83"/>
+			<!--part node="outdoorCameraTarget" startTime="9.5" duration="1" startTrans="0 -1 2.5" endTrans="0 5.3 -5.3"/-->
+			<part node="enterReferencePoint" startTime="0" duration="1" startTrans="8.981 10 5" endTrans="8.5 5.138 11.944"/>
+			<part node="exitPoint" startTime="0" duration="1" startTrans="5.332 0.866 7" endTrans="5.332 0.866 13.052"/>
+			
+			<part node="0>6|0|0|2|3|0" startTime="7" duration="1" startTrans="0 1.2 0.9" endTrans="0 0 0"/>
+			<part node="0>6|0|0|0|0" startTime="7" duration="1" startTrans="0 1 0" endTrans="0 0 0"/>
+            <part node="col01" startTime="0" duration="3" startTrans="-0.4 1 -1" endTrans="0 0 -1" startRot="0 90 0" endRot="0 90 0" 					/>
+            <part node="col01" startTime="9.5" duration="0.5" startTrans="0 0 -1" endTrans="0.174 -0.06 -0.005" startRot="0 90 0" endRot="0 0 0" 					/>
+            <part node="col01-2" startTime="0" duration="3" startTrans="0.6 1 -0.2" endTrans="0 0 -0.2" startRot="180 90 0" endRot="180 90 0" 					/>
+            <part node="col01-2" startTime="9.5" duration="0.5" startTrans="0 0 -0.2" endTrans="-14.966 -0.06 -0.005" startRot="180 90 0" endRot="0 0 0" 					/>
+            <part node="colR01" startTime="9.5" duration="0.5" startTrans="0 0 0" endTrans="-8.233 -5.035 -1.999" startRot="0 90 0" endRot="87.217 -10.489 90.084" 	/>
+            <part node="colR02" startTime="9.5" duration="0.5" startTrans="0 0 0" endTrans="-7.318 -5.258 2.008" startRot="0 90 0" endRot="88.574 10.485 82.21" 		/>
+            <part node="colR03" startTime="9.5" duration="0.5" startTrans="0 0 0" endTrans="-7.3 -5.187 -1.982" startRot="0 90 0" endRot="88.573 -10.755 82.736" 	/>
+            <part node="colR04" startTime="9.5" duration="0.5" startTrans="0 0 0" endTrans="-8.235 -5.092 1.978" startRot="0 90 0" endRot="90 10.58 90" 				/>
+            <part node="colR05" startTime="9.5" duration="0.5" startTrans="0 0 0" endTrans="-8.22 -11.128 -0.009" startRot="0 90 0" endRot="0 90 0" 					/>
+            <part node="colL01" startTime="9.5" duration="0.5" startTrans="0 0 0" endTrans="8.617 -5.031 1.964" startRot="0 90 0" endRot="-92.783 10.489 89.916" 	/>
+            <part node="colL02" startTime="9.5" duration="0.5" startTrans="0 0 0" endTrans="7.689 -5.203 -2.054" startRot="0 90 0" endRot="-91.426 -10.484 97.79" 	/>
+            <part node="colL03" startTime="9.5" duration="0.5" startTrans="0 0 0" endTrans="7.608 -5.131 1.986" startRot="0 90 0" endRot="-91.427 10.755 97.264" 	/>
+            <part node="colL04" startTime="9.5" duration="0.5" startTrans="0 0 0" endTrans="8.612 -5.092 -2.034" startRot="0 90 0" endRot="-90 -10.58 90" 			/>
+            <part node="colL05" startTime="9.5" duration="0.5" startTrans="0 0 0" endTrans="8.593 -11.144 -0.035" startRot="0 90 0" endRot="0 -90 0" 					/>
+            <part node="colRailR1" startTime="9.5" duration="0.5" startTrans="0 0 0" endTrans="-8.227 -11.55 12.372" startRot="0 90 0" endRot="0 90 0" 					/>
+            <part node="colRailR2" startTime="9.5" duration="0.5" startTrans="0 0 0" endTrans="11.637 0 0" startRot="0 0 0" endRot="0 0 0" 					/>
+            <part node="colRailR3" startTime="9.5" duration="0.5" startTrans="0 0 0" endTrans="23.245 0 0" startRot="0 0 0" endRot="0 0 0" 					/>
+            <part node="colRailL1" startTime="9.5" duration="0.5" startTrans="0 0 0" endTrans="8.59 -11.55 12.372" startRot="0 90 0" endRot="0 90 0" 					/>
+            <part node="colRailL2" startTime="9.5" duration="0.5" startTrans="0 0 0" endTrans="11.637 0 0" startRot="0 0 0" endRot="0 0 0" 					/>
+            <part node="colRailL3" startTime="9.5" duration="0.5" startTrans="0 0 0" endTrans="23.245 0 0" startRot="0 0 0" endRot="0 0 0" 					/>
+            <part node="colCab1" startTime="9.5" duration="0.5" startTrans="0 1 0" endTrans="8.206 -2.276 -0.024" startRot="90 0 0" endRot="0 0 0" 					/>
+            <part node="colCab2" startTime="9.5" duration="0.5" startTrans="0 1 0" endTrans="5.589 -0.877 -0.024" startRot="0 90 0" endRot="0 0 0" 					/>
+			<part node="colCab3" startTime="9.5" duration="0.5" startTrans="0 1 0" endTrans="4.518 -1.246 -0.024" startRot="0 0 0" endRot="0 0 0" 					/>
+            <part node="colLadder" startTime="9.5" duration="0.5" startTrans="0 0 0" endTrans="8.662 -5.387 2.165" startRot="0 90 0" endRot="90 12.745 90" 					/>
+            <part node="colCage1" startTime="9.5" duration="0.5" startTrans="0 0 0" endTrans="7.967 -3.584 1.656" startRot="0 0 0" endRot="0 90 0" 					/>
+            <part node="colCage2" startTime="9.5" duration="0.5" startTrans="0 0 0" endTrans="7.554 -3.032 1.656" startRot="0 0 0" endRot="90 90 0" 					/>
+            <part node="colCage3" startTime="9.5" duration="0.5" startTrans="0 0 0" endTrans="7.961 -3.032 2.64" startRot="0 0 0" endRot="90 0 0" 					/>
+            <part node="colCage4" startTime="9.5" duration="0.5" startTrans="0 0 0" endTrans="8.141 -3.032 0.67" startRot="0 0 0" endRot="90 0 0" 					/>
+            <part node="colCage5" startTime="9.5" duration="0.5" startTrans="0 0 0" endTrans="8.701 -3.032 1.082" startRot="0 0 0" endRot="90 -90 0" 					/>
+            <art componentJointIndex="4"   startTime="9" duration="1.5" startRotLimit="0 0 0" endRotLimit="0 0 0" />
+        </animation>
+		<animation name="moveSupport">
+            <part node="supportCrankPart"  startTime="0.00" endTime="0.05" startRot="0 0 0" endRot="0 0 15" tangentType="spline" />
+            <part node="supportCrank"      startTime="0.05" endTime="0.10" startRot="0 0 0" endRot="-15 0 0" tangentType="spline" />
+            <part node="supportCrank"      startTime="0.10" endTime="0.30" startRot="-15 0 0" endRot="0 0 0" tangentType="spline" />
+            <part node="supportCrankPart"  startTime="0.10" endTime="0.30" startRot="0 0 15" endRot="0 0 -90" tangentType="spline" />
+            <part node="supportCrank"      startTime="0.30" endTime="1.00" startRot="0 0 0" endRot="1080 0 0" tangentType="spline" />
+            <part node="supportArm"        startTime="0.30" endTime="0.90" startTrans="0.000 0.632 5.563" endTrans="0.000 0.32 5.563" tangentType="spline" />
+            <part node="supportArmColPart" startTime="0.30" endTime="0.90" startTrans="0.000 0.900 5.561" endTrans="0.000 0.25 5.561" tangentType="spline" />
+            <part node="supportCrankPart"  startTime="0.90" endTime="1.10" startRot="0 0 -90" endRot="0 0 -45" tangentType="spline" />
+
+            <sound template="slideOpen" startTime="0.4" endTime="0.8" direction="0" volumeScale="2" pitchScale="2" linkNode="attacherJoint"/>
+            <sound template="clackVar6" startTime="0.7" direction="1"  volumeScale="1.5" pitchScale="1.1" linkNode="attacherJoint"/>
+            <sound template="clackVar6" startTime="0.4" direction="-1" volumeScale="1.5" pitchScale="0.9" linkNode="attacherJoint"/>
+            <sound template="hingeImp" startTime="0.4" direction="-1" volumeScale="0.5" pitchScale="0.9" linkNode="attacherJoint"/>
+        </animation>
+		<animation name="test" esetOnStart="false">
+            <part componentJointIndex="1" startTime="0" endTime="10" startTransMinLimit="0 -0.0 0" endTransMinLimit="0 -8 0" startTransMaxLimit="0 0 0"  endTransMaxLimit="0 0 0"/>
+            <!--part node="0>6|0|0|5" startTime="0" endTime="10" startTrans="12 10 8" endTrans="12 7 8"/-->
+        </animation>
+		<animation name="wheels">
+            <part node="wheelL1" startTime="0" endTime="1" startRot="90 0 0" endRot="90 0 3600" />
+            <part node="wheelL2" startTime="0" endTime="1" startRot="90 0 0" endRot="90 0 3600" />
+            <part node="wheelL3" startTime="0" endTime="1" startRot="90 0 0" endRot="90 0 3600" />
+            <part node="wheelL4" startTime="0" endTime="1" startRot="90 0 0" endRot="90 0 3600" />
+            <part node="wheelR1" startTime="0" endTime="1" startRot="90 0 0" endRot="90 0 3600" />
+            <part node="wheelR2" startTime="0" endTime="1" startRot="90 0 0" endRot="90 0 3600" />
+            <part node="wheelR3" startTime="0" endTime="1" startRot="90 0 0" endRot="90 0 3600" />
+            <part node="wheelR4" startTime="0" endTime="1" startRot="90 0 0" endRot="90 0 3600" />
+        </animation>
+    </animations>
+    <cylindered loadMovingToolStatesAfterFolding="true" loadMovingToolStatesFoldTime="1">
+		<cylinderedConfigurations>
+            <!-- Grapple -->
+            <cylinderedConfiguration name="1">
+                <movingTools>
+					<movingTool node="clawJointLeft" playSound="true" foldMinLimit="1" >
+						<controls axis="AXIS_CRANE_TOOL" invertAxis="false" mouseSpeedFactor="1.0" iconName="GRABBER_OPEN_CLOSE"/>
+						<rotation rotationAxis="3" rotSpeed="40" rotAcceleration="500" rotMax="70" rotMin="-30" tartRot="-30"/>
+						<componentJoint index="2"/>
+						<attacherJoint jointIndices="1 2" ignoreWarning="true"/>
+						<dependentMovingTool node="clawJointRight" speedScale="1"/>
+					</movingTool>
+					<movingTool node="clawJointRight" playSound="true" foldMinLimit="1" >
+						<rotation rotationAxis="3" rotSpeed="-40" rotAcceleration="500" rotMax="30" rotMin="-70"/>
+						<componentJoint index="3"/>
+					</movingTool>
+					<movingTool node="clawJointLeftTrans" isConsumingPower="true">
+						<translation transSpeed="0.6" transAcceleration="80" transMax="1.4" transMin="0" startTrans="0" translationAxis="2" />
+						<componentJoint index="2" anchorActor="0"/>
+					</movingTool>
+					<movingTool node="clawJointRightTrans" isConsumingPower="true">
+						<translation transSpeed="0.6" transAcceleration="80" transMax="1.4" transMin="0" startTrans="0" translationAxis="2" />
+						<componentJoint index="3" anchorActor="0"/>
+					</movingTool>
+                </movingTools>
+                <movingParts>
+                </movingParts>
+                <sounds>
+					<actionSound template="hydraulicOpen04"    		pitchScale="1.2" volumeScale="2" 	linkNode="clawJointLeft"      	actionNames="TOOL_MOVE_NEG TOOL_MOVE_POS"                     	nodes="clawJointLeft"        fadeIn="0.1" fadeOut="0.1"/>
+					<actionSound template="clackVar6"             	pitchScale="0.7" volumeScale="2"   	linkNode="clawJointLeft"      	actionNames="TOOL_MOVE_END_POS_LIMIT TOOL_MOVE_END_NEG_LIMIT"   nodes="clawJointLeft" />
+					<actionSound template="cylinderPunch"         	pitchScale="1"   volumeScale="1" 	linkNode="clawJointLeft" 		actionNames="TOOL_MOVE_END_POS_LIMIT TOOL_MOVE_END_NEG_LIMIT" 	nodes="clawJointLeft" />
+                </sounds>
+            </cylinderedConfiguration>
+            <cylinderedConfiguration name="2">
+                <movingTools>
+					<movingTool node="bucketLeftPhysics" playSound="true" foldMinLimit="1">
+						<controls axis="AXIS_CRANE_TOOL" invertAxis="false" mouseSpeedFactor="1.0" iconName="GRABBER_OPEN_CLOSE"/>
+						<rotation rotSpeed="-40" rotAcceleration="500" rotMin="0" rotMax="83.5" startRot="83.5" rotationAxis="1"/>
+						<attacherJoint jointIndices="1 2" ignoreWarning="true"/>
+						<dependentMovingTool node="bucketRightPhysics" speedScale="1"/>
+						<dependentPart node="bucketLeft"/>
+					</movingTool>
+					<movingTool node="bucketRightPhysics" playSound="true"  foldMinLimit="1">
+						<rotation rotSpeed="40" rotAcceleration="500" rotMin="-83.5" rotMax="0" startRot="-83.5" rotationAxis="1"/>
+						<attacherJoint jointIndices="1 2" ignoreWarning="true"/>
+						<dependentPart node="bucketRight"/>
+					</movingTool>
+					<movingTool node="clawJointLeftTrans" isConsumingPower="true">
+						<translation transSpeed="0.6" transAcceleration="80" transMax="1.4" transMin="0" startTrans="1.4" translationAxis="2" />
+						<componentJoint index="2" anchorActor="0"/>
+					</movingTool>
+					<movingTool node="clawJointRightTrans" isConsumingPower="true">
+						<translation transSpeed="0.6" transAcceleration="80" transMax="1.4" transMin="0" startTrans="1.4" translationAxis="2" />
+						<componentJoint index="3" anchorActor="0"/>
+					</movingTool>
+                </movingTools>
+                <movingParts>
+                </movingParts>
+                <sounds>
+					<actionSound template="hydraulicOpen04"    		pitchScale="1.2" volumeScale="2" 	linkNode="clawJointLeft"      	actionNames="TOOL_MOVE_NEG TOOL_MOVE_POS"                     	nodes="bucketLeftPhysics"        fadeIn="0.1" fadeOut="0.1"/>
+					<actionSound template="clackVar6"             	pitchScale="0.7" volumeScale="2"   	linkNode="clawJointLeft"      	actionNames="TOOL_MOVE_END_POS_LIMIT TOOL_MOVE_END_NEG_LIMIT"   nodes="bucketLeftPhysics" />
+					<actionSound template="cylinderPunch"         	pitchScale="1"   volumeScale="1" 	linkNode="clawJointLeft" 		actionNames="TOOL_MOVE_END_POS_LIMIT TOOL_MOVE_END_NEG_LIMIT" 	nodes="bucketLeftPhysics" />
+                </sounds>
+            </cylinderedConfiguration>
+            <cylinderedConfiguration name="3">
+                <movingTools>
+					<movingTool node="palletForkMovingPart" isConsumingPower="true" foldMinLimit="1">
+						<controls axis="AXIS_CRANE_ARM4" invertAxis="false" mouseSpeedFactor="0.5" iconName="CRANE_ARM2_ROTATE_X" />
+						<translation transSpeed="0.6" transAcceleration="4" transMax="0.2" transMin="-1.3" startTrans="0" translationAxis="2" />
+						<dynamicMountAttacher value="true"/>
+					</movingTool>
+					<movingTool node="bucketLeftPhysics" playSound="true" foldMinLimit="1">
+						<rotation rotSpeed="-40" rotAcceleration="500" rotMin="0" rotMax="83.5" startRot="83.5" rotationAxis="1"/>
+						<attacherJoint jointIndices="1 2" ignoreWarning="true"/>
+					</movingTool>
+					<movingTool node="clawJointLeftTrans" isConsumingPower="true">
+						<translation transSpeed="0.6" transAcceleration="80" transMax="1.4" transMin="0" startTrans="1.4" translationAxis="2" />
+						<componentJoint index="2" anchorActor="0"/>
+					</movingTool>
+					<movingTool node="clawJointRightTrans" isConsumingPower="true">
+						<translation transSpeed="0.6" transAcceleration="80" transMax="1.4" transMin="0" startTrans="1.4" translationAxis="2" />
+						<componentJoint index="3" anchorActor="0"/>
+					</movingTool>
+                </movingTools>
+                <movingParts>
+                </movingParts>
+                <sounds>
+					<actionSound template="hydraulicOpen05"    	pitchScale="0.8" volumeScale="2" 	linkNode="palletForkMovingPart"      actionNames="TOOL_MOVE_NEG TOOL_MOVE_POS"                     	nodes="palletForkMovingPart"        fadeIn="0.1" fadeOut="0.1"/>
+					<actionSound template="clackVar6"           pitchScale="0.7" volumeScale="2"   	linkNode="palletForkMovingPart"      actionNames="TOOL_MOVE_END_POS_LIMIT TOOL_MOVE_END_NEG_LIMIT"   nodes="palletForkMovingPart" />
+                </sounds>
+            </cylinderedConfiguration>
+			<cylinderedConfiguration name="4">
+				<movingTools>
+					<movingTool node="clawJointLeftTrans" isConsumingPower="true">
+						<translation transSpeed="0.6" transAcceleration="80" transMax="1.4" transMin="0" startTrans="1.4" translationAxis="2" />
+						<componentJoint index="2" anchorActor="0"/>
+					</movingTool>
+					<movingTool node="clawJointRightTrans" isConsumingPower="true">
+						<translation transSpeed="0.6" transAcceleration="80" transMax="1.4" transMin="0" startTrans="1.4" translationAxis="2" />
+						<componentJoint index="3" anchorActor="0"/>
+					</movingTool>
+				</movingTools>
+			</cylinderedConfiguration>
+        </cylinderedConfigurations>
+       <movingTools>
+            <movingTool node="craneMovingFrame" playSound="true" foldMinLimit="1">
+                <controls axis="AXIS_CRANE_ARM" invertAxis="false" mouseSpeedFactor="0.6" iconName="IMPLEMENT_TRANS_X"/>
+                <translation translationAxis="1" transSpeed="2" transAcceleration="4" transMax="22" transMin="-5" startTrans="9"/>
+                <componentJoint index="1"/>
+				<attacherJoint jointIndices="1 2" ignoreWarning="true"/>
+				<dependentAnimation name="wheels" minValue="-5" maxValue="22" translationAxis="1" invert="true"/>
+            </movingTool>
+            <movingTool node="clawMover" playSound="true" foldMinLimit="1">
+                <controls axis="AXIS_CRANE_ARM3" invertAxis="true" mouseSpeedFactor="-0.5" iconName="CRANE_ARM1_ROTATE_X"/>
+                <translation translationAxis="3" transSpeed="2" transAcceleration="5" transMax="8.5" transMin="-18.3" startTrans="7.239"/>
+                <componentJoint index="1"/>
+				<attacherJoint jointIndices="1 2" ignoreWarning="true"/>
+            </movingTool>
+            <movingTool node="clawJointLift" playSound="true" foldMinLimit="1">
+                <controls axis="AXIS_CRANE_ARM2" invertAxis="false" mouseSpeedFactor="0.5" iconName="CRANE_ARM2_ROTATE_X"/>
+                <translation translationAxis="2" transSpeed="0.6" transAcceleration="4" transMax="10" transMin="7.5" startTrans="7.5"/>
+				<dependentAnimation name="test" minValue="7" maxValue="10" translationAxis="2" invert="true"/>
+                <componentJoint index="1"/>
+				<attacherJoint jointIndices="1 2" ignoreWarning="true"/>
+				<dependentMovingTool node="sheave" speedScale="1"/>
+            </movingTool>
+            <movingTool node="clawJoint" playSound="true" foldMinLimit="1" >
+				<componentJoint index="1"/>
+				<attacherJoint jointIndices="1 2" ignoreWarning="true"/>
+            </movingTool>
+			<movingTool node="clawJointRot" foldMinLimit="1">
+                <controls axis="AXIS_CRANE_TOOL2" invertAxis="false" mouseSpeedFactor="0.5" iconName="GRABBER_ROTATE_Y"/>
+                <rotation rotSpeed="-45" rotAcceleration="200" rotationAxis="2"/>
+                <componentJoint index="1"/>
+				<attacherJoint jointIndices="1 2" ignoreWarning="true"/>
+				<dependentPart node="craneHook"/>
+            </movingTool>
+            <movingTool node="sheave" playSound="true" foldMinLimit="1" >
+                <rotation rotationAxis="1" rotSpeed="200" rotAcceleration="750"/>
+            </movingTool>
+        </movingTools>
+		<movingParts>
+            <movingPart node="rope1" referencePoint="rope1Ref" referenceFrame="rope1Ref" scaleZ="true" isActiveDirty="true" maxUpdateDistance="300"/>
+            <movingPart node="rope2" referencePoint="rope2Ref" referenceFrame="rope2Ref" scaleZ="true" isActiveDirty="true" maxUpdateDistance="300"/>
+            <movingPart node="craneHook"  referenceFrame="craneHookRef" scaleZ="false" isActiveDirty="true" maxUpdateDistance="300"/>
+			<movingPart node="verinL" referencePoint="verinLRef" referenceFrame="verinLRef" limitedAxis="3" isActiveDirty="true" maxUpdateDistance="300" playSound="false">
+				<translatingPart node="verinLTrans"/>
+			</movingPart>
+			<movingPart node="verinR" referencePoint="verinRRef" referenceFrame="verinRRef" limitedAxis="3" isActiveDirty="true" maxUpdateDistance="300" playSound="false">
+				<translatingPart node="verinRTrans"/>
+			</movingPart>
+			<movingPart node="ramp" referencePoint="rampRef" referenceFrame="rampRef" isActiveDirty="true" maxUpdateDistance="300" />
+			<movingPart node="bucketLeft" referencePoint="bucketLeftRef" referenceFrame="bucketLeftRef" limitedAxis="1">
+                <dependentPart node="bucketRight"/>
+            </movingPart>
+			<movingPart node="bucketRight" referencePoint="bucketRightRef" referenceFrame="bucketRightRef" limitedAxis="1"/>
+			<movingPart node="bucketLeftHydraulic" referencePoint="bucketLeftHydraulicRef" referenceFrame="bucketLeftHydraulicRef" isActiveDirty="true" maxUpdateDistance="300" limitedAxis="1">
+                <translatingPart node="bucketLeftHydraulicPunch"/>
+            </movingPart>
+			<movingPart node="bucketRightHydraulic" referencePoint="bucketRightHydraulicRef" referenceFrame="bucketRightHydraulicRef" isActiveDirty="true" maxUpdateDistance="300" limitedAxis="1">
+                <translatingPart node="bucketRightHydraulicPunch"/>
+            </movingPart>
+			<movingPart node="logGrabClawLeft" referencePoint="logGrabClawLeftRef" referenceFrame="logGrabClawLeftRef" limitedAxis="3" isActiveDirty="true" maxUpdateDistance="300">
+                <dependentPart node="logGrabClawRight"/>
+            </movingPart>
+            <movingPart node="logGrabClawRight" referencePoint="logGrabClawRightRef" referenceFrame="logGrabClawRightRef" limitedAxis="3">
+            </movingPart>
+			<movingPart node="toolCameraRot" referencePoint="toolCameraRef" referenceFrame="0>" invertZ="true" isActiveDirty="true" maxUpdateDistance="300" />
+        </movingParts>
+		<sounds>
+			<actionSound template="hydraulicOpen04"    		pitchScale="0.9" volumeScale="4" 	linkNode="outdoorCameraTarget" 	actionNames="TOOL_MOVE_NEG TOOL_MOVE_POS"                     nodes="craneMovingFrame"     fadeIn="0.1" fadeOut="0.1"/>
+            <actionSound template="clackVar6"             	pitchScale="0.7" volumeScale="4" 	linkNode="outdoorCameraTarget" 	actionNames="TOOL_MOVE_END_POS_LIMIT TOOL_MOVE_END_NEG_LIMIT" nodes="craneMovingFrame" />
+            <actionSound template="cylinderPunch"         	pitchScale="1"   volumeScale="1.3" 	linkNode="outdoorCameraTarget" 	actionNames="TOOL_MOVE_END_POS_LIMIT TOOL_MOVE_END_NEG_LIMIT" nodes="craneMovingFrame" />
+			
+			<actionSound template="hydraulicOpen04" 	  	pitchScale="1" 	 volumeScale="4" 	linkNode="outdoorCameraTarget"  actionNames="TOOL_MOVE_NEG TOOL_MOVE_POS"                     nodes="clawMover"     fadeIn="0.1" fadeOut="0.1"/>
+			<actionSound template="clackVar6"             	pitchScale="0.7" volumeScale="4" 	linkNode="outdoorCameraTarget"  actionNames="TOOL_MOVE_END_POS_LIMIT TOOL_MOVE_END_NEG_LIMIT" nodes="clawMover" />
+            <actionSound template="cylinderPunch"         	pitchScale="1"   volumeScale="1" 	linkNode="outdoorCameraTarget"  actionNames="TOOL_MOVE_END_POS_LIMIT TOOL_MOVE_END_NEG_LIMIT" nodes="clawMover" />
+			
+			<actionSound template="hydraulicOpen05"   		pitchScale="0.9" volumeScale="4" 	linkNode="woodCrane_component2" actionNames="TOOL_MOVE_NEG TOOL_MOVE_POS"                     nodes="clawJointLift"   fadeIn="0.1" fadeOut="0.1"/>
+			<actionSound template="clackVar6"             	pitchScale="0.7" volumeScale="4" 	linkNode="woodCrane_component2"	actionNames="TOOL_MOVE_END_POS_LIMIT TOOL_MOVE_END_NEG_LIMIT" nodes="clawJointLift" />
+			
+			<actionSound template="hydraulicOpen05"	  		pitchScale="1.1" volumeScale="2" 	linkNode="woodCrane_component2" actionNames="TOOL_MOVE_NEG TOOL_MOVE_POS"                     nodes="clawJointRot" 		fadeIn="0.1" fadeOut="0.1"/>
+		</sounds>
+		<dashboards>
+			<dashboard displayType="ROT" valueType="movingTool" node="joystickLeft" rotAxis="1" minRot="15" maxRot="-15" axis="AXIS_CRANE_ARM3" doInterpolation="true" roups="MOTOR_ACTIVE"/>
+            <dashboard displayType="ROT" valueType="movingTool" node="joystickLeft" rotAxis="3" minRot="-15" maxRot="15" axis="AXIS_CRANE_ARM"  doInterpolation="true" roups="MOTOR_ACTIVE"/>
+			<dashboard displayType="ROT" valueType="movingTool" node="joystickRight" rotAxis="1" minRot="15" maxRot="-15" axis="AXIS_CRANE_ARM2" doInterpolation="true" roups="MOTOR_ACTIVE"/>
+            <dashboard displayType="ROT" valueType="movingTool" node="joystickRight" rotAxis="3" minRot="-15" maxRot="15" axis="AXIS_CRANE_TOOL2"  doInterpolation="true" roups="MOTOR_ACTIVE"/>
+        </dashboards>
+    </cylindered>
+	<logGrab>
+        <grab jointNode="woodCrane_component2" jointRoot="woodCrane_component2" lockAllAxis="true">
+            <trigger node="logGrabTrigger"/>
+            <claw componentJointIndex="3" axis="3" rotationOffsetThreshold="3" rotationOffsetInverted="true" rotationOffsetTime="1000">
+            </claw>
+            <claw componentJointIndex="2" axis="3" rotationOffsetThreshold="3" rotationOffsetInverted="false" rotationOffsetTime="1000">
+            </claw>
+            <treeDetection node="treeDetectionNode" sizeY="2.4" sizeZ="1.1"/>
+        </grab>
+    </logGrab>
+	<dynamicMountAttacher node="dynamicMountAttacherNode" allowFoldingWhileMounted="false" ootNode="1>" ointNode="1>">
+		<fork node="baleForkColLeft1" />
+		<fork node="baleForkColLeft2" />
+		<fork node="baleForkColRight1" />
+		<fork node="baleForkColRight2" />
+
+		<grab openMountType="TYPE_AUTO_ATTACH_XYZ" closedMountType="TYPE_FORK">
+            <movingToolActivation node="bucketLeftPhysics" isInverted="false" openFactor="0.4" />
+        </grab>
+        <fork node="forkLeftColBack"/>
+        <fork node="forkRightColBack"/>
+    </dynamicMountAttacher>
+	<fillUnit>
+        <fillUnitConfigurations>
+            <fillUnitConfiguration>
+            </fillUnitConfiguration>
+            <fillUnitConfiguration price="0">
+                <fillUnits>
+					<fillUnit shopDisplayUnit="LITER" fillTypeCategories="BULK" capacity="5000" >
+                        <exactFillRootNode node="exactFillRootNode" />
+						<fillRootNode node="1>"/>
+						<fillMassNode node="0>"/>
+                    </fillUnit>
+                </fillUnits>
+            </fillUnitConfiguration>
+        </fillUnitConfigurations>
+    </fillUnit>
+	<fillVolume>
+        <fillVolumeConfigurations>
+            <fillVolumeConfiguration>
+                <volumes>
+                   <volume node="fillVolume" maxAllowedHeapAngle="30" fillUnitIndex="1" />				
+                </volumes>
+            </fillVolumeConfiguration>
+        </fillVolumeConfigurations>
+        <loadInfos>
+            <loadInfo>
+                <node node="fillVolumeLoadNode" width="1" length="0.2" />
+            </loadInfo>
+        </loadInfos>
+        <unloadInfos>
+            <unloadInfo>
+                <node node="fillVolumeUnloadNode" width="1" length="0.2" />
+            </unloadInfo>
+        </unloadInfos>
+    </fillVolume>
+	<dischargeable requiresTipOcclusionArea="false">
+        <dischargeNode node="fillVolumeDischargeNode" fillUnitIndex="1" emptySpeed="10000" >
+            <raycast node="fillVolumeDischargeNode" maxDistance="30" useWorldNegYDirection="true" yOffset="2"/>
+            <info width="1.0" length="0.5" zOffset="0.5"/>
+            <effects>
+                <effectNode effectClass="TipEffect">
+                    <effectNode effectNode="emitterShape" effectClass="ParticleEffect" materialType="unloadingParticle" />
+                    <effectNode effectNode="grainNorm" materialType="unloading" materialTypeId="3" fadeTime="0.01" alignXAxisToWorldY="true" />
+                </effectNode>
+				<effectNode effectNode="smokeNorm" materialType="unloadingSmoke" materialTypeId="1" fadeTime="0.3" />
+            </effects>
+			<movingToolActivation isInverted="true" node="bucketLeftPhysics" openFactor="0.2"/>
+        </dischargeNode>
+    </dischargeable>
+	<shovel>
+        <shovelNode node="pickUpNode" fillUnitIndex="1" loadInfoIndex="1" width="2" length="1.5" needsMovement="true" maxPickupAngle="110" needsAttacherVehicle="false">
+			<movingToolActivation isInverted="true" node="bucketLeftPhysics" openFactor="0.1"/>
+        </shovelNode>
+        <dischargeInfo node="fillVolumeDischargeNode" minSpeedAngle="110" maxSpeedAngle="140" />
+    </shovel>
+	<tensionBelts>
+        <tensionBeltsConfigurations>
+            <tensionBeltsConfiguration>
+                <tensionBelts linkNode="1>0|2|3" jointNode="woodCrane_component2" width="0.075" allowFoldingWhileFasten="false" maxEdgeLength="0.1" geometryBias="0.01" ratchetPosition="0.2" defaultOffset="-0.25" defaultOffsetSide="0.1" defaultHeight="1.9" interactionRadius="1.5" totalInteractionRadius="6.5"  >
+                    <tensionBelt startNode="1>0|2|3|0" endNode="1>0|2|3|0|0" offsetLeft="0"/>
+					<sounds>
+                        <addBelt template="beltOpen" />
+                        <removeBelt template="beltClose" />
+                    </sounds>
+                </tensionBelts>
+            </tensionBeltsConfiguration>
+            <tensionBeltsConfiguration>
+                <tensionBelts linkNode="1>0|4|0" jointNode="woodCrane_component2" useHooks="false" allowFoldingWhileFasten="false" width="0.05" maxEdgeLength="0.1" geometryBias="0.01" ratchetPosition="0.2" defaultOffset="-0.6" defaultOffsetSide="0.1" defaultHeight="2" interactionRadius="1.5" totalInteractionRadius="6.5"  >
+                    <tensionBelt startNode="1>0|4|0|0" endNode="1>0|4|0|0|0" offsetLeft="0"/>
+					<sounds>
+                        <addBelt template="beltOpen" />
+                        <removeBelt template="beltClose" />
+                    </sounds>
+                </tensionBelts>
+            </tensionBeltsConfiguration>
+        </tensionBeltsConfigurations>
+    </tensionBelts>
+    <foliageBending>
+		<bendingNode minX="-1.3" maxX="1.3" minZ="-7.75" maxZ="6.8" yOffset="0.6" />
+        <bendingNode minX="-1.3" maxX="1.3" minZ="6.7" maxZ="8.8" yOffset="1.2" />
+    </foliageBending>
+	<tipOccluder>
+        <occlusionArea start="occlusionAreaStart" width="occlusionAreaWidth" height="occlusionAreaHeight"/>
+        <occlusionArea start="occlusionAreaStart2" width="occlusionAreaWidth2" height="occlusionAreaHeight2"/>
+    </tipOccluder>
+	<baseColorConfigurations useDefaultColors="true" defaultColorIndex="0">
+		<baseColorConfiguration materialTemplateName="WOODCRANE_BLUE" name="$l10n_ui_colorBlue"/>
+		<baseColorConfiguration materialTemplateName="WOODCRANE_YELLOW" name="$l10n_ui_colorYellow"/>
+		<baseColorConfiguration materialTemplateName="WOODCRANE_GREY" name="$l10n_ui_colorGrey"/>
+        <material materialSlotName="metalBlueSlot"/>
+    </baseColorConfigurations>
+	<designColorConfigurations useDefaultColors="true" defaultColorIndex="0" title="$l10n_mainColor2">
+		<designColorConfiguration materialTemplateName="WOODCRANE_GREY" name="$l10n_ui_colorGrey"/>
+		<designColorConfiguration materialTemplateName="WOODCRANE_BLUE" name="$l10n_ui_colorBlue"/>
+		<designColorConfiguration materialTemplateName="WOODCRANE_YELLOW" name="$l10n_ui_colorYellow"/>
+        <material materialSlotName="metalGreySlot"/>
+    </designColorConfigurations>
+	<rimColorConfigurations>
+        <rimColorConfiguration materialTemplateName="RIM_CONFIGURATION_CHROME" price="1000"/>
+        <rimColorConfiguration materialTemplateName="RIM_DEFAULT"/>
+        <rimColorConfiguration materialTemplateName="RIM_CONFIGURATION_WHITE" isDefault="true"/>
+        <rimColorConfiguration materialTemplateName="RIM_CONFIGURATION_BLACK"/>
+    </rimColorConfigurations>
+    <ai>
+        <agentAttachment jointNode="attacherJoint" rotCenterWheelIndices="1 2 3 4" width="2.6" height="4" length="16.5" lengthOffset="4.3"/>
+    </ai>
+    <wearable wearDuration="480" workMultiplier="5" fieldMultiplier="2"/>
+    <washable dirtDuration="90" washDuration="1" workMultiplier="3" fieldMultiplier="2"/>
+    <i3dMappings>
+        <i3dMapping id="steelDropDeck_main_component1" node="0>"/>
+        <i3dMapping id="woodCrane_component2" node="1>"/>
+        <i3dMapping id="steelDropDeck_vis" node="0>0"/>
+        <i3dMapping id="attacherJoint" node="0>0|0|0"/>
+        <i3dMapping id="supportCrank" node="0>0|0|1|0"/>
+        <i3dMapping id="supportCrankPart" node="0>0|0|1|0|0"/>
+        <i3dMapping id="supportArm" node="0>0|0|1|1"/>
+        <i3dMapping id="supportArmColPart" node="0>0|0|1|2"/>
+        <i3dMapping id="electricCover" node="0>0|0|2|0"/>
+        <i3dMapping id="electric" node="0>0|0|2|1"/>
+        <i3dMapping id="airYellow" node="0>0|0|2|2"/>
+        <i3dMapping id="airRed" node="0>0|0|2|3"/>
+        <i3dMapping id="wheelFrontLeft" node="0>0|1|0"/>
+        <i3dMapping id="wheelFrontRight" node="0>0|1|1"/>
+        <i3dMapping id="wheelBackLeft" node="0>0|1|2"/>
+        <i3dMapping id="wheelBackRight" node="0>0|1|3"/>
+        <!--i3dMapping id="defaultLight_static" node="0>0|2|0|1"/>
+        <i3dMapping id="brakelight_static" node="0>0|2|0|3"/>
+        <i3dMapping id="turnLightsLeft_static" node="0>0|2|0|5"/>
+        <i3dMapping id="turnLightsRight_static" node="0>0|2|0|7"/-->
+		<i3dMapping id="steelDropDeckLights_static" node="0>0|2|0|0" />
+        <i3dMapping id="steelDropDeckLightsGlass_static" node="0>0|2|0|1" />
+        <i3dMapping id="backLightsHigh1" node="0>0|2|1|0"/>
+        <i3dMapping id="turnLightLeftBack" node="0>0|2|2|0"/>
+        <i3dMapping id="turnLightRightBack" node="0>0|2|2|1"/>
+        <i3dMapping id="licensePlateBack" node="0>0|3|0|0|0"/>
+        <i3dMapping id="frontBulkhead" node="0>0|5|0"/>
+		<i3dMapping id="outdoorCameraTarget" node="0>6|0|0|2|0|2|0"/>
+        <i3dMapping id="outdoorCamera" node="0>6|0|0|2|0|2|0|0"/>
+        <i3dMapping id="indoorCamera" node="0>6|0|0|2|0|2|1"/>
+        <i3dMapping id="toolCamera" node="1>0|6|0|0"/>
+        <i3dMapping id="toolCameraRot" node="1>0|6|0"/>
+        <i3dMapping id="toolCameraRef" node="1>0|7|0"/>
+		<i3dMapping id="enterReferencePoint" node="0>6|0|0|2|1"/>
+        <i3dMapping id="exitPoint" node="0>6|0|0|2|2"/>
+        <i3dMapping id="playerSkin" node="0>6|0|0|2|0|7|0|0"/>
+        <i3dMapping id="playerLeftFootTarget" node="0>6|0|0|2|0|7|0|3"/>
+        <i3dMapping id="playerRightFootTarget" node="0>6|0|0|2|0|7|0|2"/>
+        <i3dMapping id="playerLeftHandTarget" node="0>6|0|0|2|0|7|0|1|0|0|0"/>
+		<i3dMapping id="playerRightHandTarget" node="0>6|0|0|2|0|7|0|1|0|1|0"/>
+		<i3dMapping id="joystickLeft" node="0>6|0|0|2|0|7|0|1|0|0"/>
+		<i3dMapping id="joystickRight" node="0>6|0|0|2|0|7|0|1|0|1"/>
+        <i3dMapping id="craneMovingFrame" node="0>6|0|0|2"/>
+        <i3dMapping id="clawMover" node="0>6|0|0|2|0"/>
+        <i3dMapping id="clawJoint" node="0>6|0|0|2|0|1|0|0"/>
+        <i3dMapping id="clawJointRot" node="0>6|0|0|2|0|1|0"/>
+        <i3dMapping id="clawJointLeft" node="1>0|1|0|0|0|0"/>
+        <i3dMapping id="clawJointLeftTrans" node="1>0|1|0|0"/>
+        <i3dMapping id="clawJointRight" node="1>0|1|1|0|0|0"/>
+        <i3dMapping id="clawJointRightTrans" node="1>0|1|1|0"/>
+        <i3dMapping id="col01" node="0>6|0|0|2|3|0|0|0"/>
+        <i3dMapping id="col01Parrent" node="0>6|0|0|2|3|0|0"/>
+        <i3dMapping id="col01-2" node="0>6|0|0|2|3|0|11"/>
+        <i3dMapping id="colR01" node="0>6|0|0|2|3|0|1"/>
+        <i3dMapping id="colR02" node="0>6|0|0|2|3|0|2"/>
+        <i3dMapping id="colR03" node="0>6|0|0|2|3|0|3"/>
+        <i3dMapping id="colR04" node="0>6|0|0|2|3|0|4"/>
+        <i3dMapping id="colR05" node="0>6|0|0|2|3|0|5"/>
+        <i3dMapping id="colL01" node="0>6|0|0|2|3|0|6"/>
+        <i3dMapping id="colL02" node="0>6|0|0|2|3|0|7"/>
+        <i3dMapping id="colL03" node="0>6|0|0|2|3|0|8"/>
+        <i3dMapping id="colL04" node="0>6|0|0|2|3|0|9"/>
+        <i3dMapping id="colL05" node="0>6|0|0|2|3|0|10"/>
+        <i3dMapping id="colRailR1" node="0>6|0|0|0|0|0"/>
+        <i3dMapping id="colRailR2" node="0>6|0|0|0|0|0|0"/>
+        <i3dMapping id="colRailR3" node="0>6|0|0|0|0|0|1"/>
+        <i3dMapping id="colRailL1" node="0>6|0|0|0|0|1"/>
+        <i3dMapping id="colRailL2" node="0>6|0|0|0|0|1|0"/>
+        <i3dMapping id="colRailL3" node="0>6|0|0|0|0|1|1"/>
+        <i3dMapping id="colCab1" node="0>6|0|0|2|0|6|0"/>
+        <i3dMapping id="colCab2" node="0>6|0|0|2|0|6|1"/>
+        <i3dMapping id="colCab3" node="0>6|0|0|2|0|6|2"/>
+        <i3dMapping id="colLadder" node="0>6|0|0|2|3|0|12"/>
+        <i3dMapping id="colCage1" node="0>6|0|0|2|3|0|13"/>
+        <i3dMapping id="colCage2" node="0>6|0|0|2|3|0|14"/>
+        <i3dMapping id="colCage3" node="0>6|0|0|2|3|0|15"/>
+        <i3dMapping id="colCage4" node="0>6|0|0|2|3|0|16"/>
+        <i3dMapping id="colCage5" node="0>6|0|0|2|3|0|17"/>
+		<i3dMapping id="rope1" node="1>0|0|0"/>
+        <i3dMapping id="rope2" node="1>0|0|1"/>
+        <i3dMapping id="verinL" node="1>0|2|0"/>
+        <i3dMapping id="verinLTrans" node="1>0|2|0|0"/>
+        <i3dMapping id="verinLRef" node="2>0|5"/>
+		<i3dMapping id="verinR" node="1>0|2|1"/>
+        <i3dMapping id="verinRTrans" node="1>0|2|1|0"/>
+        <i3dMapping id="verinRRef" node="3>0|5"/>
+		<i3dMapping id="craneHook" node="1>0|0"/>
+		<i3dMapping id="craneHookRef" node="0>6|0|0|2|0|1|3"/>
+		<i3dMapping id="rope1Ref" node="0>6|0|0|2|0|1|1"/>
+		<i3dMapping id="rope2Ref" node="0>6|0|0|2|0|1|2"/>
+		<i3dMapping id="craneArea" node="0>0|6|3"/>
+		<i3dMapping id="shadowFocusBox" node="0>6|0|0|2|0|9"/>
+		<i3dMapping id="sheave" node="1>0|0|2"/>
+		<i3dMapping id="wheelL1" node="0>6|0|0|2|4|14|0"/>
+		<i3dMapping id="wheelL2" node="0>6|0|0|2|4|14|1"/>
+		<i3dMapping id="wheelL3" node="0>6|0|0|2|4|14|2"/>
+		<i3dMapping id="wheelL4" node="0>6|0|0|2|4|14|3"/>
+		<i3dMapping id="wheelR1" node="0>6|0|0|2|4|14|4"/>
+		<i3dMapping id="wheelR2" node="0>6|0|0|2|4|14|5"/>
+		<i3dMapping id="wheelR3" node="0>6|0|0|2|4|14|6"/>
+		<i3dMapping id="wheelR4" node="0>6|0|0|2|4|14|7"/>
+		<i3dMapping id="tensionBelts" node="0>0|4"/>
+		<i3dMapping id="railL1" node="0>3|10"/>
+		<i3dMapping id="railL2" node="0>3|11"/>
+		<i3dMapping id="railL3" node="0>3|12"/>
+		<i3dMapping id="railR1" node="0>3|13"/>
+		<i3dMapping id="railR2" node="0>3|14"/>
+		<i3dMapping id="railR3" node="0>3|15"/>
+		<i3dMapping id="left1" node="0>3|8"/>
+		<i3dMapping id="left2" node="0>3|1"/>
+		<i3dMapping id="left3" node="0>3|6"/>
+		<i3dMapping id="left4" node="0>3|3"/>
+		<i3dMapping id="left5" node="0>3|7"/>
+		<i3dMapping id="right1" node="0>3|9"/>
+		<i3dMapping id="right2" node="0>3|0"/>
+		<i3dMapping id="right3" node="0>3|4"/>
+		<i3dMapping id="right4" node="0>3|2"/>
+		<i3dMapping id="right5" node="0>3|5"/>
+		<i3dMapping id="upperLeft" node="0>3|16"/>
+		<i3dMapping id="upperRight" node="0>3|17"/>
+		<i3dMapping id="cab1" node="0>3|18"/>
+		<i3dMapping id="cab2" node="0>3|19"/>
+		<i3dMapping id="heads" node="0>3|20"/>
+		<i3dMapping id="ladder1" node="0>3|21"/>
+		<i3dMapping id="ladder2" node="0>3|22"/>
+		<i3dMapping id="tensionBeltsConfigStandart" node="0>0|4|9"/>
+		<i3dMapping id="tensionBeltsConfigExtended" node="0>0|4|10"/>
+		<i3dMapping id="workLight01" node="0>6|0|0|2|0|8|1"/>
+		<i3dMapping id="workLight02" node="0>6|0|0|2|0|8|2"/>
+		<i3dMapping id="workLight03" node="0>6|0|0|2|0|8|3"/>
+		<i3dMapping id="workLight04" node="0>6|0|0|2|0|8|4"/>
+		<i3dMapping id="workLightBack01" node="0>6|0|0|2|0|8|5"/>
+		<i3dMapping id="workLightBack02" node="0>6|0|0|2|0|8|6"/>
+		<i3dMapping id="rampPart" node="0>0|3|0" />
+		<i3dMapping id="rampRef" node="0>0|7" />
+		<i3dMapping id="ramp" node="0>0|3|0|0" />
+		<i3dMapping id="colsJoint" node="0>2" />
+		<i3dMapping id="nodeActor1" node="1>0|2|2" />
+		<i3dMapping id="bucketLeftPhysics" node="1>0|3|10|0" />
+		<i3dMapping id="bucketRightPhysics" node="1>0|3|10|1" />
+		<i3dMapping id="bucketLeft" node="1>0|3|0" />
+		<i3dMapping id="bucketLeftRef" node="1>0|3|10|0|0|0|0|0" />
+		<i3dMapping id="bucketLeftHydraulic" node="1>0|3|2" />
+		<i3dMapping id="bucketLeftHydraulicPunch" node="1>0|3|2|0" />
+		<i3dMapping id="bucketLeftHydraulicRef" node="1>0|3|0|0" />
+		<i3dMapping id="bucketRight" node="1>0|3|1" />
+		<i3dMapping id="bucketRightRef" node="1>0|3|10|1|0|0|0|0" />
+		<i3dMapping id="bucketRightHydraulic" node="1>0|3|3" />
+		<i3dMapping id="bucketRightHydraulicPunch" node="1>0|3|3|0" />
+		<i3dMapping id="bucketRightHydraulicRef" node="1>0|3|1|0" />
+		<i3dMapping id="configLogGrapple" node="1>0|2" />
+		<i3dMapping id="configClamshell" node="1>0|3" />
+		<i3dMapping id="exactFillRootNode" node="1>0|3|5|0" />
+		<i3dMapping id="fillVolume" node="1>0|3|4|0" />
+		<i3dMapping id="fillVolumeLoadNode" node="1>0|3|4|1" />
+		<i3dMapping id="fillVolumeUnloadNode" node="1>0|3|4|2" />
+		<i3dMapping id="fillVolumeDischargeNode" node="1>0|3|0|1" />
+		<i3dMapping id="pickUpNode" node="1>0|3|0|2" />
+		<i3dMapping id="emitterShape" node="1>0|3|8" />
+		<i3dMapping id="grainNorm" node="1>0|3|7|0" />
+		<i3dMapping id="smokeNorm" node="1>0|3|7|1" />
+		<i3dMapping id="bucketLeftVis" node="1>0|3|0|3" />
+		<i3dMapping id="baleForkLeft" node="1>0|3|0|4" />
+		<i3dMapping id="bucketRightVis" node="1>0|3|1|1" />
+		<i3dMapping id="baleForkRight" node="1>0|3|1|2" />
+		<i3dMapping id="dynamicMountAttacherNode" node="1>0|3|10|3" />
+		<i3dMapping id="baleForkColLeft1" node="1>0|3|10|0|3|0" />
+		<i3dMapping id="baleForkColLeft2" node="1>0|3|10|0|3|1" />
+		<i3dMapping id="baleForkColRight1" node="1>0|3|10|1|1|0" />
+		<i3dMapping id="baleForkColRight2" node="1>0|3|10|1|1|1" />
+		<i3dMapping id="bigBagAttacherLeft" node="1>0|3|10|0|4" />
+		<i3dMapping id="bigBagAttacherJointLeft" node="1>0|3|10|0|4|0" />
+		<i3dMapping id="bigBagAttacherRight" node="1>0|3|10|1|2" />
+		<i3dMapping id="bigBagAttacherJointRight" node="1>0|3|10|1|2|0" />
+		<i3dMapping id="configHook" node="1>0|4" />
+		<i3dMapping id="configPalletFork" node="1>0|5" />
+		<i3dMapping id="forkLeftColBack" node="1>0|5|0|0|0|0" />
+		<i3dMapping id="forkLeftColFront" node="1>0|5|0|0|0|1" />
+		<i3dMapping id="forkRightColBack" node="1>0|5|0|0|1|0" />
+		<i3dMapping id="forkRightColFront" node="1>0|5|0|0|1|1" />
+		<i3dMapping id="occlusionAreaStart" node="0>6|0|0|3|0" />
+        <i3dMapping id="occlusionAreaWidth" node="0>6|0|0|3|1" />
+        <i3dMapping id="occlusionAreaHeight" node="0>6|0|0|3|2" />
+		<i3dMapping id="occlusionAreaStart2" node="0>6|0|0|3|3" />
+        <i3dMapping id="occlusionAreaWidth2" node="0>6|0|0|3|4" />
+        <i3dMapping id="occlusionAreaHeight2" node="0>6|0|0|3|5" />
+        <i3dMapping id="palletForkMovingPart" node="1>0|5|0" />
+        <i3dMapping id="extinguisher" node="0>6|0|0|2|0|11|1" />
+		<i3dMapping id="cabinDecalsLight" 					node="0>6|0|0|2|0|11|0|0" />
+		<i3dMapping id="worklightFrontDecal"				node="0>6|0|0|2|0|11|0|1" />
+		<i3dMapping id="worklightBackDecal"					node="0>6|0|0|2|0|11|0|2" />
+		<i3dMapping id="beaconLightDecal"					node="0>6|0|0|2|0|11|0|3" />
+		<i3dMapping id="turnLightHazardDecal"				node="0>6|0|0|2|0|11|0|4" />
+		<i3dMapping id="highBeamLightDecal"					node="0>6|0|0|2|0|11|0|5" />
+		<i3dMapping id="beaconLight01"						node="0>6|0|0|2|5|0" />
+		<i3dMapping id="beaconLight02"						node="0>6|0|0|2|5|1" />
+		<i3dMapping id="beaconLight03"						node="0>6|0|0|2|5|2" />
+		<i3dMapping id="beaconLight04"						node="0>6|0|0|2|5|3" />
+		<i3dMapping id="sideMarkerRed01"					node="0>6|0|0|2|5|4" />
+		<i3dMapping id="sideMarkerRed02"					node="0>6|0|0|2|5|5" />
+		<i3dMapping id="sideMarkerRed03"					node="0>6|0|0|2|5|6" />
+		<i3dMapping id="sideMarkerRed04"					node="0>6|0|0|2|5|7" />
+		<i3dMapping id="sideMarkerRed05"					node="0>6|0|0|2|0|8|7" />
+		<i3dMapping id="sideMarkerRed06"					node="0>6|0|0|2|0|8|8" />
+		<i3dMapping id="sideMarkerTop01"					node="0>6|0|0|2|5|8" />
+		<i3dMapping id="sideMarkerTop02"					node="0>6|0|0|2|5|9" />
+		<i3dMapping id="sideMarkerTop03"					node="0>6|0|0|2|5|10" />
+		<i3dMapping id="sideMarkerTop04"					node="0>6|0|0|2|5|11" />
+		<i3dMapping id="sideMarkerTop05"					node="0>6|0|0|2|5|12" />
+		<i3dMapping id="sideMarkerTop06"					node="0>6|0|0|2|5|13" />
+		<i3dMapping id="sideMarkerTop07"					node="0>6|0|0|2|5|14" />
+		<i3dMapping id="sideMarkerTop08"					node="0>6|0|0|2|5|15" />
+		<i3dMapping id="logGrabClawLeft"					node="1>0|2|8" />
+		<i3dMapping id="logGrabClawLeftRef"					node="2>0|6" />
+		<i3dMapping id="logGrabClawRight"					node="1>0|2|9" />
+		<i3dMapping id="logGrabClawRightRef"				node="3>0|6" />
+		<i3dMapping id="logGrabTrigger"				node="1>0|2|11" />
+		<i3dMapping id="treeDetectionNode"				node="1>0|2|12" />
+		<i3dMapping id="clawJointLift"				node="0>6|0|0|4" />
+		<i3dMapping id="quickHitchAttacher"				node="1>0|8|0" />
+		<i3dMapping id="woodCraneAttacher"				node="1>0|8|1" />
+    </i3dMappings>
+</vehicle>
